@@ -29,3 +29,5 @@ Giữ khả năng điều khiển bằng bàn phím và vòng focus hiện có. 
 Khi tải lớp lỗi, thông báo phân biệt năm/lớp đang hiển thị và năm số liệu được chọn. Khi thay đổi vùng bản đồ, kiểm tra lại khung in và thao tác thu gọn/toàn màn hình.
 
 Bảng và bản đồ đọc từ `data/`. Bộ khảo sát có 80 phiếu: 29 vị trí giữ GPS gốc, 51 vị trí được ước tính theo mẫu thiết kế. Giữ nguồn tọa độ trong CSV/JSON; không coi vị trí ước tính là GPS thực đo. Không thay ảnh, ngày khảo sát hay đánh giá phân loại.
+
+Mục Điểm thực địa có hai ô tick Cây hàng năm và Cây lâu năm, mặc định chọn cả hai. Bộ lọc nhóm cây kết hợp với bộ lọc đánh giá và mặt nạ đang xem. Tắt Điểm thực địa giữ lại lựa chọn nhóm cho lần bật sau.
