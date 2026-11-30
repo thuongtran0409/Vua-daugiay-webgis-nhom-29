@@ -1,0 +1,2 @@
+# Preserve CSV exports and original backups byte-for-byte, including CRLF.
+*.csv -text whitespace=cr-at-eol
