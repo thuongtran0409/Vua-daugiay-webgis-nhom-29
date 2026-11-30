@@ -33,3 +33,7 @@ Bảng và bản đồ đọc từ `data/`. Bộ khảo sát có 80 phiếu: 29 
 Mục Điểm thực địa có hai ô tick Cây hàng năm và Cây lâu năm, mặc định chọn cả hai. Bộ lọc nhóm cây kết hợp với bộ lọc đánh giá và mặt nạ đang xem. Tắt Điểm thực địa giữ lại lựa chọn nhóm cho lần bật sau.
 
 Lớp “Phân cấp hạn – cả cây hàng năm và lâu năm (ổn định)” gộp pixel hợp lệ của CLASS_CHN và CLASS_CLN cho từng năm. Bảng số liệu vùng gộp tính trực tiếp từ raster; chú giải có lựa chọn Cả hai. Tạo lại lớp và số liệu bằng `python tools/gop_mat_na_cay.py` sau khi thay raster nguồn.
+
+Ghi âm bổ sung lưu cùng web tại `data/ghi_am/`, đối chiếu STT theo sheet Đức và Hoan. Popup mẫu thiết kế và điểm thực địa đang tham chiếu STT đó hiển thị trình nghe kèm nhãn “Ghi âm mẫu thiết kế #…”. Giữ riêng ghi âm gốc của phiếu khảo sát; không suy ra số phiếu từ số mẫu trong tên file. Trình nghe có nhãn hỗ trợ tiếp cận và liên kết mở file.
+
+Phần nghe bổ sung đặt ở đầu popup. Chiều cao và vùng tự dịch bản đồ của popup mẫu được tính lại khi mở, chừa bảng thông tin phía dưới và chú giải thu gọn trên điện thoại.

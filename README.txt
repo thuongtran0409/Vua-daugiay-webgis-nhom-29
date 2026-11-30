@@ -40,3 +40,9 @@ CSV hiệu chỉnh, CSV GPS gốc và Excel chia mẫu đều nằm trong data/.
 Bộ hiện tại có 80 phiếu, gồm 29 vị trí GPS gốc và 51 vị trí ước tính có nhãn nguồn.
 
 Lớp gộp cây hàng năm và lâu năm: sau khi thay raster nguồn, chạy python tools/gop_mat_na_cay.py để cập nhật data/CLASS_CROPS/ và nhóm CROPS trong data/thong_ke.json.
+
+Ghi âm bổ sung từ Drive nằm trong data/ghi_am/. manifest.json lưu tên gốc, Drive ID,
+SHA-256 và STT đối chiếu với sheet Đức/Hoan trong chia_mau_DAGIS.xlsx.
+Ba ghi âm gắn với mẫu thiết kế 32, 85 (Đức) và 64 (Hoan). Popup điểm thực địa
+hiển thị thêm ghi âm khi đang tham chiếu STT đó; không thay liên kết ghi âm gốc
+trong CSV/JSON khảo sát và không dùng số “mẫu” trong tên file làm số phiếu.
