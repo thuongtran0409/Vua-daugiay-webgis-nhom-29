@@ -18,7 +18,7 @@ table{width:calc(100% - 32px);margin:12px 16px;border-collapse:collapse;font-siz
 #lp{position:absolute;z-index:1090;top:var(--header);bottom:var(--timeline);right:0;width:280px;background:#fff;border-left:1px solid var(--line);visibility:hidden;transform:translateX(0);opacity:0;transition:transform .2s,opacity .2s,visibility .2s;overflow:auto;overscroll-behavior:contain;padding-bottom:12px}#lp .lh{background:#f6f7f6;color:var(--ink);padding:12px 16px;font-weight:600;font-size:13px;border-bottom:1px solid var(--line)}#lp details{padding:0 16px;border-bottom:1px solid #e6ede7}#lp summary{color:var(--ink);font-weight:600;font-size:13px;padding:14px 0;min-height:44px}#lp label.l{display:block;margin:10px 0 6px;font-weight:600;font-size:12px}#lp select,#lp input[type=range]{width:100%}#lp .ck{display:flex;align-items:center;gap:8px;margin:6px 0;min-height:44px;font-size:13px}#lp details>*:last-child{margin-bottom:14px}body.po #lp{visibility:visible;transform:none;opacity:1}body.po #tools{right:296px}body.po #legend{right:344px}body.fs #panel,body.fs #legend,body.fs #time,body.fs #brand{display:none}
 #legend{position:absolute;z-index:1000;right:68px;bottom:80px;width:248px;background:#fff;border:1px solid #cbd3cd;border-radius:3px;font-size:12px;transition:right .2s;max-height:calc(100% - 160px);overflow-y:auto}#legend h3{margin:0}#legend .legend-toggle{width:100%;border:0;border-bottom:1px solid var(--line);background:#f6f7f6;color:var(--ink);padding:10px 12px;font-size:12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:40px;text-align:left}#legend .legend-toggle small{font-weight:400;font-size:12px;color:var(--muted)}#legend .r{display:flex;align-items:center;padding:4px 12px;font-size:12px;line-height:1.5}#legend .sw{width:24px;height:10px;margin-right:10px;flex-shrink:0}.lt{display:flex;gap:4px;padding:8px 10px}.lt button{flex:1;min-height:36px;border:1px solid #cadacf;background:#fff;padding:5px;font-size:12px;border-radius:2px;color:var(--muted)}.lt button.on{background:var(--pale);color:var(--navy);border-color:#cadacf;font-weight:600}#legend table{width:calc(100% - 20px);margin:6px 10px}#legend th{font-size:12px;padding:6px 3px}#legend td{font-size:12px;padding:6px 3px}#legend td.sel{background:#edf5ef;font-weight:700}#ramp{height:10px;border-radius:4px;margin:12px 14px 6px}#rl{display:flex;justify-content:space-between;margin:0 14px 10px;font-size:12px}.field-marker{display:grid;place-items:center}.field-marker .pt{pointer-events:none}.pt{width:18px;height:18px;border:2px solid #fff;box-shadow:0 0 3px #000a}.pt.chn{border-radius:50%}.pt.cln{border-radius:3px}.pt.ok{background:#1fa34a}.pt.no{background:#e11d48}.mk{display:inline-block;width:12px;height:12px;border:1.5px solid #fff;box-shadow:0 0 2px #000;vertical-align:-2px;margin-right:4px;flex-shrink:0}
 #time{position:absolute;z-index:1000;left:0;right:0;bottom:0;height:var(--timeline);background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 16px;color:var(--ink)}#time button{border:1px solid #cbd3cd;border-radius:2px;background:#fff;color:var(--ink);width:40px;height:40px;display:grid;place-items:center;flex-shrink:0}#time button:hover{background:#e1eee5}#time button.o{background:var(--blue);color:#fff;border-color:var(--blue)}#track{flex:1;min-width:0;position:relative;height:56px;margin:0 12px}#rng{position:absolute;left:0;right:0;top:1px;width:100%;margin:0}#ticks{position:absolute;left:0;right:0;top:30px;display:flex;justify-content:space-between;font-size:11px}#ticks button{border:0;background:none;width:auto;min-width:30px;height:24px;padding:0 2px;font-size:12px;color:var(--muted)}#ticks button.on{font-weight:600;color:var(--navy);background:var(--pale);border-radius:2px}#cur{color:var(--ink);padding:8px 0 8px 12px;border-left:1px solid var(--line);font-weight:600;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-#map-status{position:absolute;z-index:1200;bottom:80px;left:calc(50% + 160px);transform:translateX(-50%);max-width:calc(100% - 352px);padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:3px;font-size:13px}#map-status[hidden]{display:none}#map-status.error{color:var(--red);border-color:#edc3c6;line-height:1.6;width:480px}.leaflet-popup-content-wrapper{padding:0;border-radius:3px;overflow:hidden}.leaflet-popup-content{margin:0;width:300px!important}.pp h4{margin:0;padding:12px 14px;font-size:14px}.pp.s h4{background:#f5ebc3}.pp.f h4{background:var(--blue);color:#fff}.pp div{padding:6px 14px;font-size:13px;line-height:1.5}.pp div b{float:right;margin-left:12px;text-align:right;max-width:170px}.pp .im{display:flex;gap:6px;padding:10px 14px 2px}.pp .im a{flex:1;font-size:11px;color:var(--muted);text-align:center}.pp .im img{width:100%;height:105px;object-fit:cover;background:#eee;display:block;border-radius:6px}.bd{display:inline-block;padding:2px 7px;border-radius:3px;color:#fff;font-weight:600;float:none!important}.bd.ok{background:#15803d}.bd.no{background:#be123c}.pp .coord-note{clear:both;font-size:12px;line-height:1.5;color:var(--muted)}.pp audio{width:100%;height:30px}.pp .scroll{max-height:170px;overflow:auto}
+#map-status{position:absolute;z-index:1200;bottom:80px;left:calc(50% + 160px);transform:translateX(-50%);max-width:calc(100% - 352px);padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:3px;font-size:13px}#map-status[hidden]{display:none}#map-status.error{color:var(--red);border-color:#edc3c6;line-height:1.6;width:480px}.leaflet-popup-content-wrapper{padding:0;border-radius:3px;overflow:hidden}.leaflet-popup-content{margin:0;width:300px!important}.pp h4{margin:0;padding:12px 14px;font-size:14px}.pp.s h4{background:#f5ebc3}.pp.f h4{background:var(--blue);color:#fff}.pp div{padding:6px 14px;font-size:13px;line-height:1.5}.pp div b{float:right;margin-left:12px;text-align:right;max-width:170px}.pp .im{display:flex;gap:6px;padding:10px 14px 2px}.pp .im a{flex:1;font-size:11px;color:var(--muted);text-align:center}.pp .im img{width:100%;height:105px;object-fit:cover;background:#eee;display:block;border-radius:6px}.bd{display:inline-block;padding:2px 7px;border-radius:3px;color:#fff;font-weight:600;float:none!important}.bd.ok{background:#15803d}.bd.no{background:#be123c}.pp .same-point select{display:block;width:100%;margin-top:6px}.pp .same-point{border-bottom:1px solid var(--line);padding-block:10px}.pp audio{width:100%;height:30px}.pp .scroll{max-height:170px;overflow:auto}
 /* Dock the same legend in the layer panel so it cannot cover the statistics. */
 #lp #legend{position:static;width:auto;max-height:none;margin:12px;box-shadow:none;transform:none}
 
@@ -239,26 +239,46 @@ function charts(){
 // Điểm thực địa
 const nm=c=>CLS[c-1]?CLS[c-1].n:"–";
 const imgFail=el=>{el.outerHTML=`<a href="${el.src}" target="_blank" style="display:block;padding:38px 4px;background:#eee">Không hiện được ảnh – bấm để mở</a>`};
-function fPopup(p){const ok=p.danh_gia==="Chính xác",typ=p.lop_phu==="Cây hàng năm"?"Hàng năm":"Lâu năm";
+function fPopup(p,peers=[]){const ok=p.danh_gia==="Chính xác",typ=p.lop_phu==="Cây hàng năm"?"Hàng năm":"Lâu năm";
  const im=(u,t)=>u?`<a href="${u}" target="_blank"><img src="${u}" alt="${t} thực địa mẫu ${p.id}" loading="lazy" onerror="imgFail(this)">${t}</a>`:"";
  return `<div class="pp f"><h4>Mẫu thực địa #${p.id} – ${p.lop_phu}</h4>
+  ${peers.length>1?`<div class="same-point"><label>Phiếu tại vị trí này <select data-field-record aria-label="Chọn phiếu khảo sát tại vị trí này">${peers.map(x=>`<option value="${x.id}"${x.id===p.id?" selected":""}>Mẫu #${x.id} · ${x.nguoi}</option>`).join("")}</select></label></div>`:""}
   <div class="im">${im(p.anh_mau,"Ảnh mẫu")}${im(p.anh_duong,"Ảnh mặt đường")}</div>
   <div>Kết quả phân loại:<b><span class="bd ${ok?"ok":"no"}">${ok?"✓ Chính xác":"✗ Chưa chính xác"}</span></b></div>
   <div>Loại cây: <b>${typ}</b></div><div>Cây xuất hiện:<b>${p.loai_cay||"–"}</b></div>
   <div>Mức hạn (cấp bản đồ):<b>${p.cap_han} – ${nm(p.cap_han)}</b></div><div id="mp">Cấp hạn bản đồ tháng 3/${YEARS[idx]}:<b>…</b></div>
   <div>Hiện trạng:<b>${p.hien_trang||"–"}</b></div>${p.ghi_chu&&p.ghi_chu!=="Không"?`<div>Ghi chú:<b>${p.ghi_chu}</b></div>`:""}
   <div>Mẫu ${p.kich_thuoc||30}×${p.kich_thuoc||30} m · ${p.thoi_tiet}<b>${p.ngay} ${p.gio}</b></div>
-  <div>Người ghi:<b>${p.nguoi}</b></div><div>Tọa độ hiển thị:<b>${p.hieu_chinh_toa_do?`Tham chiếu mẫu #${p.hieu_chinh_toa_do.stt_diem_thiet_ke}`:p.nguon==="gps"?`GPS ±${p.sai_so} m`:"suy ra từ phương vị/khoảng cách"}</b></div>
-  ${p.hieu_chinh_toa_do?`<div class="coord-note">${p.hieu_chinh_toa_do.khoang_cach_dich_m!=null?`Vị trí tham chiếu cách GPS gốc ${Math.round(p.hieu_chinh_toa_do.khoang_cach_dich_m)} m.`:"Vị trí ước tính theo mẫu thiết kế vì chưa có GPS tâm mẫu."} Cần xác minh ngoài thực địa; không phải tọa độ GPS đo lại.</div>`:""}
+  <div>Người ghi:<b>${p.nguoi}</b></div><div>Tọa độ:<b>${p.hieu_chinh_toa_do?`Ước tính · mẫu #${p.hieu_chinh_toa_do.stt_diem_thiet_ke}`:p.nguon==="gps"?`GPS ±${p.sai_so} m`:"suy ra từ phương vị/khoảng cách"}</b></div>
   ${p.ghi_am?`<div><audio controls preload="none" src="${p.ghi_am}"></audio></div>`:""}</div>`}
 function fieldPoints(){
  const fl=$("fil").value,group=LAY[$("var").value].g;
  return FD.filter(p=>p.lat!=null&&(!fl||p.danh_gia===fl)&&(!group||(p.lop_phu==="Cây hàng năm"?"CHN":"CLN")===group));
 }
+function wireFieldPopup(popup,p,peers){
+ popup.fieldRecordId=p.id;
+ const selector=popup.getElement()?.querySelector("[data-field-record]");
+ if(selector)selector.onchange=()=>{
+  const selected=peers.find(x=>x.id===+selector.value);
+  if(!selected)return;
+  popup.setContent(fPopup(selected,peers));wireFieldPopup(popup,selected,peers);
+ };
+ const year=YEARS[idx];
+ px("CLASS",L.latLng(p.lat,p.lon),year).then(c=>{
+  if(!popup.isOpen()||popup.fieldRecordId!==p.id||year!==YEARS[idx])return;
+  const value=popup.getElement()?.querySelector("#mp b");
+  if(value)value.textContent=c?`${Math.round(c)} – ${nm(Math.round(c))}`:"–";
+ });
+}
 function drawF(){
- if(fLayer)map.removeLayer(fLayer);const pl=fieldPoints();
- fLayer=L.layerGroup(pl.map(p=>L.marker([p.lat,p.lon],{title:`Mẫu thực địa #${p.id} – ${p.lop_phu}`,alt:`Mẫu thực địa #${p.id}`,pane:"pts",icon:L.divIcon({className:"field-marker",iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-9],html:`<div class="pt ${p.lop_phu==="Cây hàng năm"?"chn":"cln"} ${p.danh_gia==="Chính xác"?"ok":"no"}"></div>`})})
-  .bindPopup(()=>fPopup(p),{maxWidth:320,maxHeight:Math.max(160,Math.min(500,window.innerHeight-200))}).on("popupopen",async()=>{const c=await px("CLASS",L.latLng(p.lat,p.lon),YEARS[idx]),e=document.querySelector("#mp b");if(e)e.textContent=c?`${Math.round(c)} – ${nm(Math.round(c))}`:"–"})));
+ if(fLayer)map.removeLayer(fLayer);const pl=fieldPoints(),groups=new Map();
+ pl.forEach(p=>{const key=p.lat+","+p.lon;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p)});
+ fLayer=L.layerGroup(pl.map(p=>{
+  const peers=groups.get(p.lat+","+p.lon);
+  return L.marker([p.lat,p.lon],{title:`Mẫu thực địa #${p.id} – ${p.lop_phu}`,alt:`Mẫu thực địa #${p.id}`,pane:"pts",icon:L.divIcon({className:"field-marker",iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-9],html:`<div class="pt ${p.lop_phu==="Cây hàng năm"?"chn":"cln"} ${p.danh_gia==="Chính xác"?"ok":"no"}"></div>`})})
+   .bindPopup(()=>fPopup(p,peers),{maxWidth:320,maxHeight:Math.max(160,Math.min(500,window.innerHeight-200))})
+   .on("popupopen",e=>wireFieldPopup(e.popup,p,peers));
+ }));
  fLayer.maskGroup=LAY[$("var").value].g||null;$("nF").textContent=`(${pl.length}/${FD.length})`;if($("ckF").checked)fLayer.addTo(map);
 }
 function fieldTab(){
