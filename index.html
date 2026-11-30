@@ -120,6 +120,7 @@ body {
     <label class="l" for="var">Lớp dữ liệu</label>
     <select id="var">
       <option value="CLASS">Phân cấp hạn – toàn xã</option>
+      <option value="CLASS_CROPS">Phân cấp hạn – cả cây hàng năm và lâu năm (ổn định)</option>
       <option value="CLASS_CHN">Phân cấp hạn – cây hàng năm (ổn định)</option>
       <option value="CLASS_CLN">Phân cấp hạn – cây lâu năm (ổn định)</option>
       <option value="TVDI">TVDI (giá trị liên tục)</option>
@@ -158,7 +159,7 @@ const YEARS=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
 // Cấp hạn 1–5 theo TVDI: <0.2 | 0.2–0.4 | 0.4–0.6 | 0.6–0.8 | ≥0.8 (khớp raster TVDI_CLASS của GEE)
 const CLS=[{c:1,k:"am_uot",n:"Ẩm ướt",col:"#2b83ba",r:"< 0.2"},{c:2,k:"khong_han",n:"Không hạn",col:"#7bc96f",r:"0.2 – 0.4"},
  {c:3,k:"han_nhe",n:"Hạn nhẹ",col:"#ffd400",r:"0.4 – 0.6"},{c:4,k:"han_tb",n:"Hạn trung bình",col:"#ff8c1a",r:"0.6 – 0.8"},{c:5,k:"han_nang",n:"Hạn nặng",col:"#d7191c",r:"≥ 0.8"}];
-const LAY={CLASS:{t:"toàn xã",cls:1,g:null},CLASS_CHN:{t:"cây hàng năm (ổn định)",cls:1,g:"CHN"},CLASS_CLN:{t:"cây lâu năm (ổn định)",cls:1,g:"CLN"},
+const LAY={CLASS:{t:"toàn xã",cls:1,g:null},CLASS_CROPS:{t:"cây hàng năm và lâu năm (ổn định)",cls:1,g:"CROPS"},CLASS_CHN:{t:"cây hàng năm (ổn định)",cls:1,g:"CHN"},CLASS_CLN:{t:"cây lâu năm (ổn định)",cls:1,g:"CLN"},
  TVDI:{t:"TVDI",min:0,max:1,stops:CLS.map(c=>c.col),u:""},LST:{t:"LST",min:20,max:45,u:"°C",stops:["#2c7bb6","#abd9e9","#ffffbf","#fdae61","#d7191c"]},
  NDVI:{t:"NDVI",min:0,max:1,u:"",stops:["#a6611a","#dfc27d","#f5f5b5","#80cdc1","#018571"]}};
 proj4.defs("EPSG:32648","+proj=utm +zone=48 +datum=WGS84 +units=m +no_defs");
@@ -208,16 +209,16 @@ function stats(){
 }
 let lgMin=window.matchMedia("(max-width:820px)").matches;
 const lgToggle=()=>{const focused=document.activeElement?.matches(".legend-toggle");lgMin=!lgMin;legend($("var").value);if(focused)$("legend").querySelector(".legend-toggle").focus({preventScroll:true})},setVar=v=>{$("var").value=v;show()};
-function setLeg(m){const mask=!!LAY[$("var").value].g;if(m==="mask"&&!mask)setVar("CLASS_CHN");else if(m==="all"&&mask)setVar("CLASS")}
+function setLeg(m){const mask=!!LAY[$("var").value].g;if(m==="mask"&&!mask)setVar("CLASS_CROPS");else if(m==="all"&&mask)setVar("CLASS")}
 function legend(v){
  const L_=LAY[v],mask=!!L_.g,y=YEARS[idx],P=(g,c)=>f(ST.nhom[g][y]["pct_c"+c]);
  let h=`<h3><button class="legend-toggle" onclick="lgToggle()" aria-expanded="${!lgMin}" aria-controls="legend-content"><span>Chú giải</span><small>${lgMin?"Mở rộng +":"Thu gọn −"}</small></button></h3>`;
  h+=`<div id="legend-content"${lgMin?" hidden":""}>`;
  if(!lgMin){
   h+=`<div class="lt"><button class="${mask?"":"on"}" onclick="setLeg('all')">TVDI toàn vùng</button><button class="${mask?"on":""}" onclick="setLeg('mask')">TVDI theo mặt nạ</button></div>`;
-  if(mask){const a=L_.g==="CHN";
-   h+=`<div class="lt"><button class="${a?"on":""}" onclick="setVar('CLASS_CHN')">Cây hàng năm</button><button class="${a?"":"on"}" onclick="setVar('CLASS_CLN')">Cây lâu năm</button></div>
-   <table><thead><tr><th>Cấp hạn (TVDI)</th><th>Hàng năm</th><th>Lâu năm</th></tr></thead><tbody>`+CLS.slice().reverse().map(c=>`<tr><td><span class="sw" style="width:22px;background:${c.col}"></span>${c.n}<br><small style="color:#567">${c.r}</small></td><td class="n ${a?"sel":""}">${P("CHN",c.c)}%</td><td class="n ${a?"":"sel"}">${P("CLN",c.c)}%</td></tr>`).join("")
+  if(mask){const a=L_.g==="CHN",both=L_.g==="CROPS";
+   h+=`<div class="lt"><button class="${a?"on":""}" onclick="setVar('CLASS_CHN')">Cây hàng năm</button><button class="${L_.g==="CLN"?"on":""}" onclick="setVar('CLASS_CLN')">Cây lâu năm</button><button class="${both?"on":""}" onclick="setVar('CLASS_CROPS')">Cả hai</button></div>
+   <table><thead><tr><th>Cấp hạn (TVDI)</th><th>Hàng năm</th><th>Lâu năm</th></tr></thead><tbody>`+CLS.slice().reverse().map(c=>`<tr><td><span class="sw" style="width:22px;background:${c.col}"></span>${c.n}<br><small style="color:#567">${c.r}</small></td><td class="n ${a||both?"sel":""}">${P("CHN",c.c)}%</td><td class="n ${L_.g==="CLN"||both?"sel":""}">${P("CLN",c.c)}%</td></tr>`).join("")
    +`</tbody></table><div class="r" style="font-size:11.5px;color:#456">% diện tích mỗi nhóm, tháng 3/${y}. Mặt nạ = pixel giữ nguyên loại đất cả giai đoạn.</div>`}
   else if(L_.cls||v==="TVDI")h+=CLS.slice().reverse().map(c=>`<div class="r"><span class="sw" style="background:${c.col}"></span>${c.n} (TVDI ${c.r})</div>`).join("");
   else h+=`<div id="ramp" style="background:linear-gradient(90deg,${L_.stops})"></div><div id="rl"><span>${L_.min}${L_.u}</span><span>${L_.max}${L_.u}</span></div>`;
@@ -259,7 +260,7 @@ function fieldPoints(){
  const fl=$("fil").value,group=LAY[$("var").value].g;
  return FD.filter(p=>p.lat!=null&&(!fl||p.danh_gia===fl)&&
   (p.lop_phu==="Cây hàng năm"?$("ckFChn").checked:$("ckFCln").checked)&&
-  (!group||(p.lop_phu==="Cây hàng năm"?"CHN":"CLN")===group));
+  (!group||group==="CROPS"||(p.lop_phu==="Cây hàng năm"?"CHN":"CLN")===group));
 }
 function wireFieldPopup(popup,p,peers){
  popup.fieldRecordId=p.id;

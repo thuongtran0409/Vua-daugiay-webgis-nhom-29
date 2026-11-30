@@ -38,3 +38,5 @@ Tái tạo dữ liệu từ các tệp đã lưu trong repository:
   python -m unittest discover -s tools -p 'test_*.py'
 CSV hiệu chỉnh, CSV GPS gốc và Excel chia mẫu đều nằm trong data/.
 Bộ hiện tại có 80 phiếu, gồm 29 vị trí GPS gốc và 51 vị trí ước tính có nhãn nguồn.
+
+Lớp gộp cây hàng năm và lâu năm: sau khi thay raster nguồn, chạy python tools/gop_mat_na_cay.py để cập nhật data/CLASS_CROPS/ và nhóm CROPS trong data/thong_ke.json.

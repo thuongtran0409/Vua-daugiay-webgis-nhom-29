@@ -31,3 +31,5 @@ Khi tải lớp lỗi, thông báo phân biệt năm/lớp đang hiển thị v�
 Bảng và bản đồ đọc từ `data/`. Bộ khảo sát có 80 phiếu: 29 vị trí giữ GPS gốc, 51 vị trí được ước tính theo mẫu thiết kế. Giữ nguồn tọa độ trong CSV/JSON; không coi vị trí ước tính là GPS thực đo. Không thay ảnh, ngày khảo sát hay đánh giá phân loại.
 
 Mục Điểm thực địa có hai ô tick Cây hàng năm và Cây lâu năm, mặc định chọn cả hai. Bộ lọc nhóm cây kết hợp với bộ lọc đánh giá và mặt nạ đang xem. Tắt Điểm thực địa giữ lại lựa chọn nhóm cho lần bật sau.
+
+Lớp “Phân cấp hạn – cả cây hàng năm và lâu năm (ổn định)” gộp pixel hợp lệ của CLASS_CHN và CLASS_CLN cho từng năm. Bảng số liệu vùng gộp tính trực tiếp từ raster; chú giải có lựa chọn Cả hai. Tạo lại lớp và số liệu bằng `python tools/gop_mat_na_cay.py` sau khi thay raster nguồn.
