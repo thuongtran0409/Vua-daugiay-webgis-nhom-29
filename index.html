@@ -6,76 +6,92 @@
 <title>Bản đồ hạn hán xã Dầu Giây</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--blue:#00a0f0;--navy:#1a4f8a;--pale:#b9e1fa;--red:#d2232a}
-*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:#1c2b3a}
-#map{position:absolute;inset:0;background:#cfe8fb}
-#brand{position:absolute;z-index:1000;top:8px;left:14px;pointer-events:none;text-shadow:0 0 4px #fff,0 0 4px #fff}
-#brand b{display:block;font-size:22px;color:var(--navy)}#brand span{font-weight:600;font-size:14px}
-#panel{position:absolute;z-index:1000;top:62px;left:14px;width:410px;max-height:calc(100% - 190px);background:#fff;box-shadow:0 2px 10px #0004;display:flex;flex-direction:column}
-#panel.min .body{display:none}.body{overflow:auto}
-.bar{background:var(--blue);color:#fff;padding:9px 12px;display:flex;justify-content:space-between;font-size:13px;cursor:pointer}
-.sub{background:#eaf3fb;color:var(--navy);font-weight:700;padding:7px 12px}
-.upd{color:var(--red);font-style:italic;text-align:right;padding:6px 14px 0;font-size:13px}
-.tabs{display:flex;border-bottom:2px solid var(--pale);margin-top:6px}.tabs button{flex:1;border:0;background:#fff;padding:8px;font:inherit;font-weight:600;cursor:pointer;color:#567}
-.tabs button.on{background:var(--pale);color:var(--navy)}
-.tab{display:none;padding-bottom:8px}.tab.on{display:block}
-table{width:calc(100% - 24px);margin:8px 12px;border-collapse:collapse}th{background:#8ec9f5;padding:6px;font-size:13px}
-td{padding:5px 7px;border-bottom:1px solid #dde7f0;vertical-align:top}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sw{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:7px;vertical-align:-2px}
-.bg{height:6px;background:#eef;border-radius:3px;margin-top:3px}.bg i{display:block;height:100%;border-radius:3px}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 12px}.kpi div{background:#f2f8fd;border-radius:4px;padding:6px;text-align:center}
-.kpi b{display:block;font-size:17px;color:var(--navy)}.kpi small{color:#678}
-.warn{margin:6px 12px;padding:7px 10px;background:#fff4d6;border-left:4px solid #f5a300;font-size:12.5px}
-.p{margin:8px 12px;font-size:13px}.tabs+.tab h4,.tab h4{margin:12px 12px 2px;font-size:13px;color:var(--navy)}
-#tools{position:absolute;z-index:1100;top:14px;right:14px;display:flex;flex-direction:column;gap:12px;transition:right .25s}
-.tg{display:flex;flex-direction:column;background:#fff;border-radius:3px;box-shadow:0 1px 6px #0005;position:relative}
-.tb{position:relative;width:40px;height:40px;border:0;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#1a4f8a;padding:0}
-.tb+.tb{border-top:1px solid #e2e8ee}.tb:hover{background:#eaf3fb}
-.tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tb[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:48px;top:50%;transform:translateY(-50%);background:#1e90e8;color:#fff;padding:5px 10px;border-radius:4px;white-space:nowrap;font-size:13px;pointer-events:none}
-#pdlg{display:none;position:absolute;top:0;right:52px;background:#fff;box-shadow:0 2px 10px #0005;padding:10px 14px 12px;width:270px;font-size:13px}
-#pdlg.on{display:block}#pdlg .rw{display:flex;align-items:center;justify-content:space-between;margin:8px 0}#pdlg select{width:140px;padding:3px}
-#pdlg .go{width:100%;border:0;background:var(--blue);color:#fff;padding:8px;font:inherit;font-weight:700;cursor:pointer;border-radius:3px}#pdlg .go:disabled{background:#8bbbd6}
-#pdlg p{margin:8px 0 0;font-size:12px;color:#678}
-#pframe{display:none;position:absolute;z-index:900;border:2px dashed #222;box-shadow:0 0 0 9999px #0003;pointer-events:none}
-#lp{position:absolute;z-index:1090;top:0;bottom:0;right:0;width:300px;background:#fff;box-shadow:-2px 0 10px #0004;transform:translateX(105%);transition:transform .25s;overflow:auto;padding-bottom:20px}
-#lp .lh{background:var(--blue);color:#fff;padding:11px 16px;font-weight:700}
-#lp details{padding:0 16px;border-bottom:1px solid #e6eef5}#lp summary{cursor:pointer;color:var(--navy);font-weight:700;font-size:15px;padding:12px 0}
-#lp label.l{display:block;margin:8px 0 3px;font-weight:600;font-size:13px}#lp select,#lp input[type=range]{width:100%}#lp .ck{display:flex;align-items:center;gap:8px;margin:8px 0}#lp details>*:last-child{margin-bottom:12px}
-body.po #lp{transform:none}body.po #tools{right:314px}body.po #time{right:314px}body.po #legend{right:314px}
-body.fs #panel,body.fs #legend,body.fs #time,body.fs #brand{display:none}
-#legend{position:absolute;z-index:1000;right:14px;bottom:110px;width:300px;background:#dff0fc;box-shadow:0 2px 8px #0004;font-size:13px;transition:right .25s}
-#legend h3{margin:0;background:#4f82b4;color:#fff;padding:7px 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}#legend h3 small{font-weight:400;font-size:12px}
-#legend .r{display:flex;align-items:center;padding:3px 10px}#legend .sw{width:40px;height:16px;margin-right:10px}
-.lt{display:flex;gap:4px;padding:6px 8px 2px}.lt button{flex:1;border:1px solid #9bbbd6;background:#fff;padding:4px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px}.lt button.on{background:#4f82b4;color:#fff;border-color:#4f82b4}
-#legend table{width:calc(100% - 16px);margin:4px 8px}#legend th{background:#9ec5e8;font-size:12px;padding:3px}#legend td{padding:2px 4px;border-bottom:1px solid #cfe2f1}#legend td.sel{background:#eef7ff;font-weight:700}
-#ramp{height:14px;margin:6px 10px 2px}#rl{display:flex;justify-content:space-between;margin:0 10px 6px;font-size:12px}
-@media(max-width:820px){#panel{width:calc(100% - 28px);max-height:40%}#legend{display:none}}
-.pt{width:18px;height:18px;border:2px solid #fff;box-shadow:0 0 3px #000a}.pt.chn{border-radius:50%}.pt.cln{border-radius:3px}.pt.ok{background:#1fa34a}.pt.no{background:#e11d48}
-.mk{display:inline-block;width:12px;height:12px;border:1.5px solid #fff;box-shadow:0 0 2px #000;vertical-align:-2px;margin-right:4px}
-#time{position:absolute;z-index:1000;left:14px;right:14px;bottom:14px;height:76px;background:#000a;border-radius:3px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#fff}
-#time button{border:0;border-radius:4px;background:#333;color:#fff;font-size:18px;width:52px;height:38px;cursor:pointer}#time button.o{background:#d69a00}
-#track{flex:1;position:relative;height:50px}#rng{position:absolute;left:0;right:0;top:8px;width:100%;accent-color:#d69a00}
-#ticks{position:absolute;left:8px;right:8px;top:34px;display:flex;justify-content:space-between;font-size:12px}
-#ticks span{cursor:pointer;opacity:.75}#ticks span.on{opacity:1;font-weight:700;color:#ffd24d}
-#cur{background:#d69a00;padding:4px 10px;border-radius:4px;font-weight:700;white-space:nowrap}
-.leaflet-popup-content-wrapper{padding:0;border-radius:0}.leaflet-popup-content{margin:0;width:300px!important}
-.pp h4{margin:0;padding:9px 12px;font-size:14px}.pp.s h4{background:#d4c600}.pp.f h4{background:#00a0f0;color:#fff}
-.pp div{padding:5px 12px;font-size:13px}.pp div b{float:right;margin-left:12px;text-align:right;max-width:170px}
-.pp .im{display:flex;gap:4px;padding:6px 12px 2px}.pp .im a{flex:1;font-size:11px;color:#567;text-align:center}.pp .im img{width:100%;height:105px;object-fit:cover;background:#eee;display:block}
-.bd{display:inline-block;padding:2px 9px;border-radius:10px;color:#fff;font-weight:700;float:none!important}.bd.ok{background:#1fa34a}.bd.no{background:#e11d48}
-.pp audio{width:100%;height:30px}.pp .scroll{max-height:170px;overflow:auto}
+:root{--blue:#17634d;--navy:#174c3c;--pale:#e6f2eb;--red:#b4232d;--ink:#29332f;--foreground:#29332f;--muted:#56625c;--line:#dce2dd;--shadow:0 2px 8px #0002;--radius:3px;--sidebar:320px;--header:52px;--timeline:64px}
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:var(--ink);overflow:hidden}button,input,select{font:inherit}button,summary,select,input[type=range],input[type=checkbox]{cursor:pointer}button{transition:background .18s,color .18s,box-shadow .18s}button:disabled{cursor:wait;opacity:.6}:focus-visible{outline:3px solid #be6b15;outline-offset:3px}button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#map{position:absolute;inset:var(--header) 0 var(--timeline) var(--sidebar);background:#e8eee6}
+#brand{position:absolute;z-index:1000;top:0;left:0;right:0;height:var(--header);padding:0 20px;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center}
+#brand h1{margin:0;font-size:17px;line-height:1.4;letter-spacing:0;color:var(--ink);font-weight:600}#brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}.source-tag{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:12px}.source-tag::before{content:none}
+#panel{position:absolute;z-index:1000;top:var(--header);bottom:var(--timeline);left:0;width:var(--sidebar);max-height:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}#panel.min .body{display:none}.body{min-height:0;overflow:auto;overscroll-behavior:contain}.bar{width:100%;border:0;border-bottom:1px solid var(--line);background:#f6f7f6;color:var(--ink);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;text-align:left;min-height:44px;flex-shrink:0}.bar:hover{background:#edf1ed}.bar svg{width:18px;height:18px;transition:transform .18s}#panel.min .bar svg{transform:rotate(180deg)}.sub{color:var(--ink);font-weight:600;padding:14px 16px 0;font-size:13px;line-height:1.6}.upd{color:var(--muted);padding:6px 16px 0;font-size:12px;line-height:1.5}.tabs{display:flex;border-bottom:1px solid var(--line);margin:12px 16px 0;gap:8px}.tabs button{flex:1;min-height:44px;border:0;border-bottom:2px solid transparent;border-radius:0;background:#fff;padding:8px 0;font-size:13px;font-weight:400;color:var(--muted)}.tabs button:hover{color:var(--navy);background:#f3f5f3}.tabs button.on{background:#fff;color:var(--navy);border-bottom-color:var(--blue);font-weight:600;box-shadow:none}.tab{display:none;padding-bottom:12px}.tab.on{display:block}
+table{width:calc(100% - 32px);margin:12px 16px;border-collapse:collapse;font-size:13px}th{background:#f0f5f1;padding:10px 6px;font-size:12px;font-weight:600;color:var(--muted);text-align:left}th:not(:first-child){text-align:right}td{padding:8px 6px;border-bottom:1px solid #e9eeea;vertical-align:top}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8faf8}.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:0}.bg{height:3px;background:#f0f2f0;margin-top:5px;max-width:140px}.bg i{display:block;height:100%}.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:16px 16px 12px;border-bottom:1px solid var(--line);padding-bottom:14px}.kpi div{min-width:0;padding:0 8px;background:transparent;text-align:left;border-right:1px solid var(--line)}.kpi b{display:block;font-size:22px;line-height:1.3;letter-spacing:0;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);margin-bottom:4px}.kpi small{color:var(--muted);font-size:12px;line-height:1.5}.warn{margin:12px 16px;padding:8px 10px;background:#fff9ec;border-left:2px solid #b58a37;font-size:12px;line-height:1.6;color:#73551e}.p{margin:10px 16px;font-size:12px;line-height:1.7}.tab h4{margin:16px 16px 8px;font-size:13px;color:var(--navy)}
+#bX{display:none}#tools{position:absolute;z-index:1100;top:68px;right:16px;display:flex;flex-direction:column;gap:8px;transition:right .2s}.tg{display:flex;flex-direction:column;background:#fff;border:1px solid #cbd3cd;border-radius:3px;position:relative}.tb{position:relative;width:40px;height:40px;border:0;border-radius:2px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink);padding:0}.tb+.tb{border-top:1px solid var(--line)}.tb:hover,.tb[aria-expanded=true]{background:var(--pale)}.tb svg{width:20px;height:20px}.tb[data-tip]:hover::after,.tb[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;right:54px;top:50%;transform:translateY(-50%);background:#203b32;color:#fff;padding:8px 12px;border-radius:7px;white-space:nowrap;font-size:12px;pointer-events:none}
+#pdlg{display:none;position:absolute;top:0;right:52px;background:#fff;border:1px solid #cbd3cd;border-radius:3px;box-shadow:var(--shadow);padding:16px;width:270px;font-size:13px}#pdlg.on{display:block}#pdlg .rw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}#pdlg select{width:140px}select{min-height:40px;padding:8px 10px;border:1px solid #cbd3cd;border-radius:3px;background:#fff;color:var(--ink);max-width:100%}input[type=range]{accent-color:var(--blue);min-height:30px}input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);flex-shrink:0}#pdlg .go{width:100%;min-height:44px;border:0;background:var(--blue);color:#fff;padding:10px;font-weight:600;border-radius:3px;margin-top:8px}#pdlg .go:hover{background:#104d3b}#pdlg p{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}#pframe{display:none;position:absolute;z-index:900;border:2px dashed #222;box-shadow:0 0 0 9999px #0003;pointer-events:none}
+#lp{position:absolute;z-index:1090;top:var(--header);bottom:var(--timeline);right:0;width:280px;background:#fff;border-left:1px solid var(--line);visibility:hidden;transform:translateX(0);opacity:0;transition:transform .2s,opacity .2s,visibility .2s;overflow:auto;overscroll-behavior:contain;padding-bottom:12px}#lp .lh{background:#f6f7f6;color:var(--ink);padding:12px 16px;font-weight:600;font-size:13px;border-bottom:1px solid var(--line)}#lp details{padding:0 16px;border-bottom:1px solid #e6ede7}#lp summary{color:var(--ink);font-weight:600;font-size:13px;padding:14px 0;min-height:44px}#lp label.l{display:block;margin:10px 0 6px;font-weight:600;font-size:12px}#lp select,#lp input[type=range]{width:100%}#lp .ck{display:flex;align-items:center;gap:8px;margin:6px 0;min-height:44px;font-size:13px}#lp details>*:last-child{margin-bottom:14px}#lp .field-types{padding-left:26px;margin-bottom:8px}body.po #lp{visibility:visible;transform:none;opacity:1}body.po #tools{right:296px}body.po #legend{right:344px}body.fs #panel,body.fs #legend,body.fs #time,body.fs #brand{display:none}
+#legend{position:absolute;z-index:1000;right:68px;bottom:80px;width:248px;background:#fff;border:1px solid #cbd3cd;border-radius:3px;font-size:12px;transition:right .2s;max-height:calc(100% - 160px);overflow-y:auto}#legend h3{margin:0}#legend .legend-toggle{width:100%;border:0;border-bottom:1px solid var(--line);background:#f6f7f6;color:var(--ink);padding:10px 12px;font-size:12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:40px;text-align:left}#legend .legend-toggle small{font-weight:400;font-size:12px;color:var(--muted)}#legend .r{display:flex;align-items:center;padding:4px 12px;font-size:12px;line-height:1.5}#legend .sw{width:24px;height:10px;margin-right:10px;flex-shrink:0}.lt{display:flex;gap:4px;padding:8px 10px}.lt button{flex:1;min-height:36px;border:1px solid #cadacf;background:#fff;padding:5px;font-size:12px;border-radius:2px;color:var(--muted)}.lt button.on{background:var(--pale);color:var(--navy);border-color:#cadacf;font-weight:600}#legend table{width:calc(100% - 20px);margin:6px 10px}#legend th{font-size:12px;padding:6px 3px}#legend td{font-size:12px;padding:6px 3px}#legend td.sel{background:#edf5ef;font-weight:700}#ramp{height:10px;border-radius:4px;margin:12px 14px 6px}#rl{display:flex;justify-content:space-between;margin:0 14px 10px;font-size:12px}.field-marker{display:grid;place-items:center}.field-marker .pt{pointer-events:none}.pt{width:18px;height:18px;border:2px solid #fff;box-shadow:0 0 3px #000a}.pt.chn{border-radius:50%}.pt.cln{border-radius:3px}.pt.ok{background:#1fa34a}.pt.no{background:#e11d48}.mk{display:inline-block;width:12px;height:12px;border:1.5px solid #fff;box-shadow:0 0 2px #000;vertical-align:-2px;margin-right:4px;flex-shrink:0}
+#time{position:absolute;z-index:1000;left:0;right:0;bottom:0;height:var(--timeline);background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 16px;color:var(--ink)}#time button{border:1px solid #cbd3cd;border-radius:2px;background:#fff;color:var(--ink);width:40px;height:40px;display:grid;place-items:center;flex-shrink:0}#time button:hover{background:#e1eee5}#time button.o{background:var(--blue);color:#fff;border-color:var(--blue)}#track{flex:1;min-width:0;position:relative;height:56px;margin:0 12px}#rng{position:absolute;left:0;right:0;top:1px;width:100%;margin:0}#ticks{position:absolute;left:0;right:0;top:30px;display:flex;justify-content:space-between;font-size:11px}#ticks button{border:0;background:none;width:auto;min-width:30px;height:24px;padding:0 2px;font-size:12px;color:var(--muted)}#ticks button.on{font-weight:600;color:var(--navy);background:var(--pale);border-radius:2px}#cur{color:var(--ink);padding:8px 0 8px 12px;border-left:1px solid var(--line);font-weight:600;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#map-status{position:absolute;z-index:1200;bottom:80px;left:calc(50% + 160px);transform:translateX(-50%);max-width:calc(100% - 352px);padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:3px;font-size:13px}#map-status[hidden]{display:none}#map-status.error{color:var(--red);border-color:#edc3c6;line-height:1.6;width:480px}.leaflet-popup-content-wrapper{padding:0;border-radius:3px;overflow:hidden}.leaflet-popup-content{margin:0;width:300px!important}.pp h4{margin:0;padding:12px 14px;font-size:14px}.pp.s h4{background:#f5ebc3}.pp.f h4{background:var(--blue);color:#fff}.pp div{padding:6px 14px;font-size:13px;line-height:1.5}.pp div b{float:right;margin-left:12px;text-align:right;max-width:170px}.pp .im{display:flex;gap:6px;padding:10px 14px 2px}.pp .im a{flex:1;font-size:11px;color:var(--muted);text-align:center}.pp .im img{width:100%;height:105px;object-fit:cover;background:#eee;display:block;border-radius:6px}.bd{display:inline-block;padding:2px 7px;border-radius:3px;color:#fff;font-weight:600;float:none!important}.bd.ok{background:#15803d}.bd.no{background:#be123c}.pp .same-point select{display:block;width:100%;margin-top:6px}.pp .same-point{border-bottom:1px solid var(--line);padding-block:10px}.pp audio{width:100%;height:30px}.pp .scroll{max-height:170px;overflow:auto}
+/* Dock the same legend in the layer panel so it cannot cover the statistics. */
+#lp #legend{position:static;width:auto;max-height:none;margin:12px;box-shadow:none;transform:none}
+
+.kpi div:first-child{padding-left:0}.kpi div:last-child{padding-right:0;border-right:0}
+#panel.min{bottom:auto}body:has(#panel.min) #map{left:0}
+body.fs #map{inset:0}body.fs #tools{top:16px}
+@media(max-width:1100px){.source-tag{display:none}}
+@media(max-width:820px){
+ :root{--header:64px;--timeline:72px}
+ #map{left:0}
+ #brand{padding:0 12px}#brand h1{font-size:15px}#brand p{font-size:12px}
+ #panel{top:auto;bottom:var(--timeline);left:0;width:100%;max-height:38vh;border:0;border-top:1px solid #cbd3cd}
+ #panel.min{top:auto;bottom:var(--timeline)}#panel .bar{min-height:40px;padding:10px 12px}
+ #legend{top:76px;bottom:auto;left:12px;right:auto;width:min(360px,calc(100% - 80px));max-height:max(44px,calc(62vh - 160px))}
+ #tools{top:76px;right:12px}body.po #tools{right:12px}.tb{width:44px;height:44px}
+ #lp{top:var(--header);bottom:var(--timeline);right:68px;width:min(320px,calc(100% - 80px));border:1px solid #cbd3cd;z-index:1110}
+ #time{height:var(--timeline);padding:6px 12px;gap:6px;display:grid;grid-template-columns:44px 44px 44px 1fr;grid-template-rows:28px 28px}
+ #time>button{grid-row:1 / 3;width:44px;height:44px}#track{grid-column:4;grid-row:2;height:28px;margin:0 3px}#rng{top:0;min-height:28px}
+ #ticks{display:none}#cur{grid-column:4;grid-row:1;justify-self:center;padding:0;border:0;font-size:12px}
+ #pdlg{width:min(270px,calc(100vw - 80px));right:56px}select{font-size:16px;min-height:44px}
+ #map-status{bottom:auto;top:76px;left:12px;transform:none;max-width:calc(100% - 80px);font-size:12px}
+ .leaflet-popup-content{width:min(300px,calc(100vw - 70px))!important}.leaflet-control-attribution{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+* { --scrollbar-thumb: transparent; }
+*:hover { --scrollbar-thumb: color-mix(in srgb, var(--foreground) 16%, transparent); }
+.is-scrolling { --scrollbar-thumb: color-mix(in srgb, var(--foreground) 28%, transparent); }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--foreground) 40%, transparent); }
+
+/* Firefox. ⚠️ PHẢI nằm trong @supports: từ Chrome 121, phần tử có
+   scrollbar-width/scrollbar-color là Chrome BỎ QUA toàn bộ ::-webkit-scrollbar
+   và vẽ thanh "thin" gốc ~8-11px chiếm chỗ. Để trần thì bản 4px ở trên chỉ còn
+   chạy trên Safari. */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  *:hover { scrollbar-color: color-mix(in srgb, var(--foreground) 18%, transparent) transparent; }
+  .is-scrolling { scrollbar-color: color-mix(in srgb, var(--foreground) 28%, transparent) transparent; }
+}
+/* ===================================================== */
+
+/* Ẩn HẲN, không bao giờ hiện: chỉ cho hàng chip / tab cuộn ngang, nơi thanh
+   cuộn dưới đáy hàng trông như lỗi. Máy có chuột thì hàng đó phải có nút mũi
+   tên hai đầu (responsive.md, sau R10). Vùng cuộn dọc (sidebar, danh sách, modal)
+   thì KHÔNG dùng, để thanh tự ẩn ở trên lo. */
+.scrollbar-clean {
+  scrollbar-width: none;
+}
+.scrollbar-clean::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chữ mảnh và sạch hơn. Một dòng, đặt một lần cho cả trang. Xem luật T1. */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 </style>
 </head>
 <body>
-<div id="map"></div>
-<div id="brand"><b>HỆ THỐNG THEO DÕI HẠN HÁN</b><span>Chỉ số TVDI tháng 3 · Xã Dầu Giây, Đồng Nai · Landsat/GEE · v8</span></div>
+<div id="map" role="region" aria-label="Bản đồ hạn hán xã Dầu Giây"></div>
+<div id="map-status" role="status" aria-live="polite">Đang tải dữ liệu bản đồ…</div>
+<header id="brand"><div><h1>Bản đồ hạn hán xã Dầu Giây</h1><p>Chỉ số TVDI tháng 3 · Giai đoạn 2016–2025 · Đồng Nai</p></div><span class="source-tag">Nguồn: Landsat / Google Earth Engine</span></header>
 
 <div id="panel">
-  <div class="bar" onclick="panel.classList.toggle('min')"><span>THÔNG TIN, CẢNH BÁO HẠN HÁN</span><span>⤢</span></div>
-  <div class="body">
+  <button class="bar" id="panel-toggle" aria-expanded="true" aria-controls="panel-body"><span>Thông tin hạn hán</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+  <div class="body" id="panel-body">
     <div class="sub" id="sub"></div><div class="upd" id="upd"></div>
-    <div class="tabs"><button class="on" data-t="t0">Số liệu năm</button><button data-t="t1">Biểu đồ</button><button data-t="t2">Thực địa</button></div>
+    <div class="tabs" role="tablist" aria-label="Thông tin hạn hán"><button class="on" data-t="t0">Số liệu năm</button><button data-t="t1">Biểu đồ</button><button data-t="t2">Thực địa</button></div>
     <div class="tab on" id="t0"><div class="kpi" id="kpi"></div><div id="warn"></div>
       <table><thead><tr><th>Cấp hạn</th><th>ha</th><th>%</th></tr></thead><tbody id="tb"></tbody></table></div>
     <div class="tab" id="t1"></div>
@@ -88,10 +104,10 @@ body.fs #panel,body.fs #legend,body.fs #time,body.fs #brand{display:none}
   <div class="tg"><button class="tb" id="bC" data-tip="Về trung tâm bản đồ"></button><button class="tb" id="bL" data-tip="Các lớp bản đồ"></button><button class="tb" id="bX" data-tip="Mở bảng lớp"></button></div>
   <div class="tg"><button class="tb" id="bPr" data-tip="In bản đồ"></button>
     <div id="pdlg">
-      <div class="rw"><label>Khổ giấy</label><select id="pgS"><option>A5</option><option selected>A4</option><option>A3</option></select></div>
-      <div class="rw"><label>Hướng giấy</label><select id="pgO"><option value="L">Ngang</option><option value="P">Dọc</option></select></div>
-      <div class="rw"><label>Định dạng</label><select id="pgF"><option>PNG</option><option>JPEG</option><option>PDF</option></select></div>
-      <div class="rw"><label>DPI</label><select id="pgD"><option>96</option><option>150</option><option selected>300</option></select></div>
+      <div class="rw"><label for="pgS">Khổ giấy</label><select id="pgS"><option>A5</option><option selected>A4</option><option>A3</option></select></div>
+      <div class="rw"><label for="pgO">Hướng giấy</label><select id="pgO"><option value="L">Ngang</option><option value="P">Dọc</option></select></div>
+      <div class="rw"><label for="pgF">Định dạng</label><select id="pgF"><option>PNG</option><option>JPEG</option><option>PDF</option></select></div>
+      <div class="rw"><label for="pgD">DPI</label><select id="pgD"><option>96</option><option>150</option><option selected>300</option></select></div>
       <button class="go" id="pgGo">Tạo bản in</button><p>Khung nét đứt trên bản đồ là vùng sẽ được in. Phóng to bản đồ để ảnh nét hơn.</p>
     </div></div>
   <div class="tg"><button class="tb" id="bZi" data-tip="Phóng to"></button><button class="tb" id="bZo" data-tip="Thu nhỏ"></button></div>
@@ -99,25 +115,30 @@ body.fs #panel,body.fs #legend,body.fs #time,body.fs #brand{display:none}
 </div>
 
 <div id="lp">
-  <div class="lh">CÁC LỚP BẢN ĐỒ</div>
+  <div class="lh">Các lớp bản đồ</div>
   <details open><summary>Dữ liệu hạn hán</summary>
-    <label class="l">Lớp dữ liệu</label>
+    <label class="l" for="var">Lớp dữ liệu</label>
     <select id="var">
       <option value="CLASS">Phân cấp hạn – toàn xã</option>
+      <option value="CLASS_CROPS">Phân cấp hạn – cả cây hàng năm và lâu năm (ổn định)</option>
       <option value="CLASS_CHN">Phân cấp hạn – cây hàng năm (ổn định)</option>
       <option value="CLASS_CLN">Phân cấp hạn – cây lâu năm (ổn định)</option>
       <option value="TVDI">TVDI (giá trị liên tục)</option>
       <option value="LST">LST – Nhiệt độ bề mặt</option>
       <option value="NDVI">NDVI – Thực vật</option></select>
-    <label class="l">Độ trong suốt: <span id="ov">80</span>%</label><input type="range" id="op" min="10" max="100" value="80">
+    <label class="l" for="op">Độ hiển thị: <span id="ov">80</span>%</label><input type="range" id="op" min="10" max="100" value="80">
   </details>
   <details open><summary>Điểm thực địa</summary>
     <label class="ck"><input type="checkbox" id="ckF" checked> Điểm thực địa <span id="nF"></span></label>
-    <select id="fil"><option value="">Tất cả kết quả</option><option value="Chính xác">Chỉ "Chính xác"</option><option value="Chưa chính xác">Chỉ "Chưa chính xác"</option></select>
+    <div class="field-types" role="group" aria-label="Nhóm cây thực địa">
+      <label class="ck"><input type="checkbox" id="ckFChn" checked> Cây hàng năm</label>
+      <label class="ck"><input type="checkbox" id="ckFCln" checked> Cây lâu năm</label>
+    </div>
+    <select id="fil" aria-label="Lọc kết quả thực địa"><option value="">Tất cả kết quả</option><option value="Chính xác">Chỉ "Chính xác"</option><option value="Chưa chính xác">Chỉ "Chưa chính xác"</option></select>
     <label class="ck"><input type="checkbox" id="ckD"> Điểm mẫu thiết kế (94)</label>
   </details>
   <details open><summary>Bản đồ nền</summary>
-    <select id="base"><option value="osm">OpenStreetMap</option><option value="sat">Ảnh vệ tinh</option></select>
+    <select id="base" aria-label="Bản đồ nền"><option value="osm">OpenStreetMap</option><option value="sat">Ảnh vệ tinh</option></select>
     <label class="ck"><input type="checkbox" id="ckR" checked> Ranh xã Dầu Giây</label>
   </details>
 </div>
@@ -126,7 +147,7 @@ body.fs #panel,body.fs #legend,body.fs #time,body.fs #brand{display:none}
 
 <div id="time">
   <button id="prev" title="Năm trước">⏮</button><button id="play" class="o" title="Phát">▶</button><button id="next" title="Năm sau">⏭</button>
-  <div id="track"><input type="range" id="rng" min="0" max="9" value="9"><div id="ticks"></div></div><div id="cur"></div>
+  <div id="track"><input type="range" aria-label="Năm hiển thị" id="rng" min="0" max="9" value="9"><div id="ticks"></div></div><div id="cur" aria-live="polite"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -138,13 +159,13 @@ const YEARS=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
 // Cấp hạn 1–5 theo TVDI: <0.2 | 0.2–0.4 | 0.4–0.6 | 0.6–0.8 | ≥0.8 (khớp raster TVDI_CLASS của GEE)
 const CLS=[{c:1,k:"am_uot",n:"Ẩm ướt",col:"#2b83ba",r:"< 0.2"},{c:2,k:"khong_han",n:"Không hạn",col:"#7bc96f",r:"0.2 – 0.4"},
  {c:3,k:"han_nhe",n:"Hạn nhẹ",col:"#ffd400",r:"0.4 – 0.6"},{c:4,k:"han_tb",n:"Hạn trung bình",col:"#ff8c1a",r:"0.6 – 0.8"},{c:5,k:"han_nang",n:"Hạn nặng",col:"#d7191c",r:"≥ 0.8"}];
-const LAY={CLASS:{t:"toàn xã",cls:1,g:null},CLASS_CHN:{t:"cây hàng năm (ổn định)",cls:1,g:"CHN"},CLASS_CLN:{t:"cây lâu năm (ổn định)",cls:1,g:"CLN"},
+const LAY={CLASS:{t:"toàn xã",cls:1,g:null},CLASS_CROPS:{t:"cây hàng năm và lâu năm (ổn định)",cls:1,g:"CROPS"},CLASS_CHN:{t:"cây hàng năm (ổn định)",cls:1,g:"CHN"},CLASS_CLN:{t:"cây lâu năm (ổn định)",cls:1,g:"CLN"},
  TVDI:{t:"TVDI",min:0,max:1,stops:CLS.map(c=>c.col),u:""},LST:{t:"LST",min:20,max:45,u:"°C",stops:["#2c7bb6","#abd9e9","#ffffbf","#fdae61","#d7191c"]},
  NDVI:{t:"NDVI",min:0,max:1,u:"",stops:["#a6611a","#dfc27d","#f5f5b5","#80cdc1","#018571"]}};
 proj4.defs("EPSG:32648","+proj=utm +zone=48 +datum=WGS84 +units=m +no_defs");
 const $=id=>document.getElementById(id),f=(x,n=1)=>(+x).toFixed(n),bad=v=>v==null||isNaN(v)||v<-1000;
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-let GJ,DM,ST,FD=[],idx=9,layer=null,timer=null,outline=null,fLayer=null,dLayer=null;const cache={};
+let GJ,DM,ST,FD=[],AUDIO=[],idx=9,layer=null,timer=null,outline=null,fLayer=null,dLayer=null;const cache={};let displayedRaster=null;
 
 const map=L.map("map",{zoomControl:false}).setView([10.92,107.13],12);
 const bases={osm:L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,crossOrigin:true,attribution:"© OpenStreetMap"}),
@@ -155,51 +176,54 @@ map.createPane("pts").style.zIndex=650;
 function ramp(v,r){const t=Math.max(0,Math.min(1,(v-r.min)/(r.max-r.min)))*(r.stops.length-1),i=Math.min(Math.floor(t),r.stops.length-2),q=t-i,a=hex(r.stops[i]),b=hex(r.stops[i+1]);
  return `rgb(${a.map((x,j)=>Math.round(x+(b[j]-x)*q))})`}
 const colorFn=v=>vals=>{const x=vals[0];if(bad(x))return null;const L_=LAY[v];return L_.cls?(CLS[Math.round(x)-1]||{}).col||null:ramp(x,L_)};
-const load=(v,y)=>cache[v+y]||(cache[v+y]=fetch(`data/${v}/${y}.tif`).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(parseGeoraster));
+const load=(v,y)=>cache[v+y]||(cache[v+y]=fetch(`data/${v}/${y}.tif`).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(parseGeoraster).catch(e=>{delete cache[v+y];throw e}));
+const layerName=v=>LAY[v].cls?"phân cấp hạn – "+LAY[v].t:LAY[v].t;
 async function px(v,ll,y){try{const g=await load(v,y),[x,yy]=proj4("EPSG:4326","EPSG:32648",[ll.lng,ll.lat]),
  c=Math.floor((x-g.xmin)/g.pixelWidth),r=Math.floor((g.ymax-yy)/Math.abs(g.pixelHeight));
  const val=(r>=0&&c>=0&&r<g.height&&c<g.width)?g.values[0][r][c]:null;return bad(val)?null:val}catch{return null}}
 
 async function show(){
  const y=YEARS[idx],v=$("var").value;
- $("rng").value=idx;$("cur").textContent="Tháng 3/"+y;
- document.querySelectorAll("#ticks span").forEach((s,i)=>s.classList.toggle("on",i===idx));
- stats();legend(v);charts();
+ $("map-status").hidden=false;$("map-status").classList.remove("error");$("map-status").textContent="Đang tải bản đồ tháng 3/"+y+"…";
+ $("rng").value=idx;$("rng").setAttribute("aria-valuetext","Tháng 3/"+y);$("cur").textContent="Tháng 3/"+y;
+ document.querySelectorAll("#ticks button").forEach((s,i)=>{s.classList.toggle("on",i===idx);if(i===idx)s.setAttribute("aria-current","date");else s.removeAttribute("aria-current")});
+ stats();if(fLayer?.maskGroup!==(LAY[v].g||null))drawF();legend(v);charts();
  try{const g=await load(v,y);if(y!==YEARS[idx]||v!==$("var").value)return;
   if(layer)map.removeLayer(layer);
   layer=new GeoRasterLayer({georaster:g,opacity:$("op").value/100,resolution:256,pixelValuesToColorFn:colorFn(v)}).addTo(map);
-  if(outline)outline.bringToFront();
- }catch(e){console.error(e);alert("Không tải được data/"+v+"/"+y+".tif.\nHãy mở trang qua máy chủ web (xem README.txt), không mở trực tiếp file.")}
+  displayedRaster={v,y};if(outline)outline.bringToFront();$("map-status").hidden=true;
+ }catch(e){if(y!==YEARS[idx]||v!==$("var").value)return;console.error(e);$("map-status").classList.add("error");$("map-status").textContent=`Không tải được bản đồ ${layerName(v)} năm ${y}. ${displayedRaster?`Bản đồ vẫn hiển thị ${layerName(displayedRaster.v)} năm ${displayedRaster.y}; bảng số liệu đang chọn năm ${y}.`:"Chưa có lớp dữ liệu trên bản đồ."} Chọn lại lớp hoặc năm để thử lại.`}
 }
 
 function stats(){
  const y=YEARS[idx],d=ST.nam[idx],v=$("var").value,g=LAY[v].g,gd=g&&ST.nhom[g][y],ten=LAY[v].cls?LAY[v].t:"toàn xã";
- $("sub").textContent=`XÃ DẦU GIÂY – THÁNG 3/${y} (${ten.toUpperCase()})`;
+ $("sub").textContent=`Tháng 3/${y} · ${ten}`;
  $("upd").textContent="Ảnh vệ tinh ngày: "+d.ngay_anh.split("-").reverse().join("/")+" ("+d.ds_cam_bien.split(";")[0]+(d.so_anh_ghep>1?`, ghép ${d.so_anh_ghep} ảnh`:"")+")";
  $("kpi").innerHTML=g?`<div><b>${f(gd.tvdi_mean,2)}</b><small>TVDI TB nhóm</small></div><div><b>${gd.tvdi_chenh_xa>0?"+":""}${f(gd.tvdi_chenh_xa,2)}</b><small>so với xã</small></div><div><b>${f(gd.pct_han_tb_nang)}%</b><small>Hạn TB + nặng</small></div>`
   :`<div><b>${f(d.tvdi_mean,2)}</b><small>TVDI TB</small></div><div><b>${f(d.lst_mean)}°C</b><small>LST TB</small></div><div><b>${f(d.ndvi_mean,2)}</b><small>NDVI TB</small></div>`;
  let w="";if(d.do_tin_cay!=="A")w=`Độ tin cậy ảnh năm này: <b>${d.do_tin_cay}</b> – ${d.so_anh_ghep>1?"ghép "+d.so_anh_ghep+" ảnh ("+d.ds_ngay_anh.replace(/;/g,", ")+")":"1 ảnh"}, nội suy ${f(d.pct_noi_suy)}% diện tích. Cần thận trọng khi so sánh.`;
- $("warn").innerHTML=w?`<div class="warn">⚠ ${w}</div>`:"";
+ $("warn").innerHTML=w?`<div class="warn"><strong>Lưu ý dữ liệu:</strong> ${w}</div>`:"";
  const rows=CLS.map(c=>g?{p:gd["pct_c"+c.c],h:gd["pct_c"+c.c]*gd.ha_nhom/100}:{p:d["pct_"+c.k],h:d["ha_"+c.k]});
  $("tb").innerHTML=CLS.map((c,i)=>i).reverse().map(i=>{const c=CLS[i],r=rows[i];return `<tr><td><span class="sw" style="background:${c.col}"></span>${c.n}<div class="bg"><i style="width:${r.p}%;background:${c.col}"></i></div></td><td class="n">${Math.round(r.h).toLocaleString("vi")}</td><td class="n">${f(r.p)}</td></tr>`}).join("")
   +`<tr><td><b>Tổng diện tích</b></td><td class="n"><b>${Math.round(g?gd.ha_nhom:d.ha_tong).toLocaleString("vi")}</b></td><td class="n">100</td></tr>`;
 }
-let lgMin=false;
-const lgToggle=()=>{lgMin=!lgMin;legend($("var").value)},setVar=v=>{$("var").value=v;show()};
-function setLeg(m){const mask=!!LAY[$("var").value].g;if(m==="mask"&&!mask)setVar("CLASS_CHN");else if(m==="all"&&mask)setVar("CLASS")}
+let lgMin=window.matchMedia("(max-width:820px)").matches;
+const lgToggle=()=>{const focused=document.activeElement?.matches(".legend-toggle");lgMin=!lgMin;legend($("var").value);if(focused)$("legend").querySelector(".legend-toggle").focus({preventScroll:true})},setVar=v=>{$("var").value=v;show()};
+function setLeg(m){const mask=!!LAY[$("var").value].g;if(m==="mask"&&!mask)setVar("CLASS_CROPS");else if(m==="all"&&mask)setVar("CLASS")}
 function legend(v){
  const L_=LAY[v],mask=!!L_.g,y=YEARS[idx],P=(g,c)=>f(ST.nhom[g][y]["pct_c"+c]);
- let h=`<h3 onclick="lgToggle()"><span>CHÚ GIẢI</span><small>${lgMin?"▴ Phóng to":"▾ Thu nhỏ"}</small></h3>`;
+ let h=`<h3><button class="legend-toggle" onclick="lgToggle()" aria-expanded="${!lgMin}" aria-controls="legend-content"><span>Chú giải</span><small>${lgMin?"Mở rộng +":"Thu gọn −"}</small></button></h3>`;
+ h+=`<div id="legend-content"${lgMin?" hidden":""}>`;
  if(!lgMin){
   h+=`<div class="lt"><button class="${mask?"":"on"}" onclick="setLeg('all')">TVDI toàn vùng</button><button class="${mask?"on":""}" onclick="setLeg('mask')">TVDI theo mặt nạ</button></div>`;
-  if(mask){const a=L_.g==="CHN";
-   h+=`<div class="lt"><button class="${a?"on":""}" onclick="setVar('CLASS_CHN')">Cây hàng năm</button><button class="${a?"":"on"}" onclick="setVar('CLASS_CLN')">Cây lâu năm</button></div>
-   <table><thead><tr><th>Cấp hạn (TVDI)</th><th>Hàng năm</th><th>Lâu năm</th></tr></thead><tbody>`+CLS.slice().reverse().map(c=>`<tr><td><span class="sw" style="width:22px;background:${c.col}"></span>${c.n}<br><small style="color:#567">${c.r}</small></td><td class="n ${a?"sel":""}">${P("CHN",c.c)}%</td><td class="n ${a?"":"sel"}">${P("CLN",c.c)}%</td></tr>`).join("")
+  if(mask){const a=L_.g==="CHN",both=L_.g==="CROPS";
+   h+=`<div class="lt"><button class="${a?"on":""}" onclick="setVar('CLASS_CHN')">Cây hàng năm</button><button class="${L_.g==="CLN"?"on":""}" onclick="setVar('CLASS_CLN')">Cây lâu năm</button><button class="${both?"on":""}" onclick="setVar('CLASS_CROPS')">Cả hai</button></div>
+   <table><thead><tr><th>Cấp hạn (TVDI)</th><th>Hàng năm</th><th>Lâu năm</th></tr></thead><tbody>`+CLS.slice().reverse().map(c=>`<tr><td><span class="sw" style="width:22px;background:${c.col}"></span>${c.n}<br><small style="color:#567">${c.r}</small></td><td class="n ${a||both?"sel":""}">${P("CHN",c.c)}%</td><td class="n ${L_.g==="CLN"||both?"sel":""}">${P("CLN",c.c)}%</td></tr>`).join("")
    +`</tbody></table><div class="r" style="font-size:11.5px;color:#456">% diện tích mỗi nhóm, tháng 3/${y}. Mặt nạ = pixel giữ nguyên loại đất cả giai đoạn.</div>`}
   else if(L_.cls||v==="TVDI")h+=CLS.slice().reverse().map(c=>`<div class="r"><span class="sw" style="background:${c.col}"></span>${c.n} (TVDI ${c.r})</div>`).join("");
   else h+=`<div id="ramp" style="background:linear-gradient(90deg,${L_.stops})"></div><div id="rl"><span>${L_.min}${L_.u}</span><span>${L_.max}${L_.u}</span></div>`;
-  if($("ckF").checked)h+=`<div class="r" style="border-top:1px solid #b9d3e8;margin-top:4px"><span class="mk" style="background:#1fa34a;border-radius:50%"></span>Hàng năm – chính xác&nbsp;&nbsp;<span class="mk" style="background:#e11d48;border-radius:3px"></span>Lâu năm – chưa chính xác</div><div class="r" style="font-size:11.5px;color:#456;padding-bottom:6px">Tròn = hàng năm, vuông = lâu năm; xanh = chính xác, đỏ = chưa chính xác</div>`}
- $("legend").innerHTML=h}
+  if($("ckF").checked&&fieldPoints().length)h+=`<div class="r" style="border-top:1px solid #b9d3e8;margin-top:4px"><span class="mk" style="background:#1fa34a;border-radius:50%"></span>Hàng năm – chính xác&nbsp;&nbsp;<span class="mk" style="background:#e11d48;border-radius:3px"></span>Lâu năm – chưa chính xác</div><div class="r" style="font-size:11.5px;color:#456;padding-bottom:6px">Tròn = hàng năm, vuông = lâu năm; xanh = chính xác, đỏ = chưa chính xác</div>`}
+ $("legend").innerHTML=h+"</div>"}
 
 // Biểu đồ SVG vẽ từ số liệu GEE
 function charts(){
@@ -211,39 +235,74 @@ function charts(){
  const lines=[["Toàn xã","#222",i=>ST.nam[i].tvdi_mean],["Cây hàng năm","#e67e22",i=>ST.nhom.CHN[YEARS[i]].tvdi_mean],["Cây lâu năm","#1b7f3b",i=>ST.nhom.CLN[YEARS[i]].tvdi_mean]];
  let s2=ax(1,v=>v.toFixed(2));
  lines.forEach(([n,c,fn])=>{s2+=`<polyline fill="none" stroke="${c}" stroke-width="2" points="${YEARS.map((y,i)=>X(i)+","+(m.t+ph*(1-fn(i)))).join(" ")}"/>`+YEARS.map((y,i)=>`<circle cx="${X(i)}" cy="${m.t+ph*(1-fn(i))}" r="${i===idx?4:2.5}" fill="${c}"/>`).join("")});
- $("t1").innerHTML=`<h4>Cơ cấu diện tích theo cấp hạn (% toàn xã)</h4><svg viewBox="0 0 ${W} ${H}" width="100%" style="padding:0 12px;box-sizing:border-box">${s1}</svg>
+ $("t1").innerHTML=`<h4>Cơ cấu diện tích theo cấp hạn (% toàn xã)</h4><svg role="img" aria-label="Biểu đồ cơ cấu cấp hạn theo năm từ 2016 đến 2025" viewBox="0 0 ${W} ${H}" width="100%" style="padding:0 12px;box-sizing:border-box">${s1}</svg>
   <div class="p">${CLS.map(c=>`<span class="sw" style="background:${c.col}"></span>${c.n}&nbsp; `).join("")}</div>
-  <h4>TVDI trung bình theo năm</h4><svg viewBox="0 0 ${W} ${H}" width="100%" style="padding:0 12px;box-sizing:border-box">${s2}</svg>
+  <h4>TVDI trung bình theo năm</h4><svg role="img" aria-label="Biểu đồ TVDI trung bình theo năm từ 2016 đến 2025" viewBox="0 0 ${W} ${H}" width="100%" style="padding:0 12px;box-sizing:border-box">${s2}</svg>
   <div class="p">${lines.map(([n,c])=>`<span class="sw" style="background:${c}"></span>${n}&nbsp; `).join("")}</div>
   <div class="p" style="color:#678">Nhóm "ổn định" là các pixel có loại đất không đổi trong cả giai đoạn (hàng năm ${Math.round(ST.nhom.CHN[2025].ha_nhom)} ha, lâu năm ${Math.round(ST.nhom.CLN[2025].ha_nhom)} ha).</div>`}
 
 // Điểm thực địa
 const nm=c=>CLS[c-1]?CLS[c-1].n:"–";
 const imgFail=el=>{el.outerHTML=`<a href="${el.src}" target="_blank" style="display:block;padding:38px 4px;background:#eee">Không hiện được ảnh – bấm để mở</a>`};
-function fPopup(p){const ok=p.danh_gia==="Chính xác",typ=p.lop_phu==="Cây hàng năm"?"Hàng năm":"Lâu năm";
- const im=(u,t)=>u?`<a href="${u}" target="_blank"><img src="${u}" loading="lazy" onerror="imgFail(this)">${t}</a>`:"";
+function designAudio(stt){return AUDIO.filter(a=>a.stt_diem_thiet_ke===stt).map(a=>`<div class="recording"><span>Ghi âm mẫu thiết kế #${stt} · ${a.nguoi}</span><audio controls preload="none" aria-label="Ghi âm mẫu thiết kế ${stt}, ${a.nguoi}" src="${a.tep}"></audio><a href="${a.tep}" target="_blank" rel="noopener">Mở file ghi âm</a></div>`).join("")}
+function samplePopupOptions(){
+ if(window.innerWidth>820)return {maxWidth:320,maxHeight:Math.max(160,Math.min(500,window.innerHeight-200))};
+ const r=$("map").getBoundingClientRect(),covered=Math.max(0,r.bottom-$("panel").getBoundingClientRect().top);
+ return {maxWidth:320,maxHeight:Math.max(120,r.height-covered-100),autoPanPaddingTopLeft:[12,60],autoPanPaddingBottomRight:[12,covered+12]};
+}
+function fPopup(p,peers=[]){const ok=p.danh_gia==="Chính xác",typ=p.lop_phu==="Cây hàng năm"?"Hàng năm":"Lâu năm";
+ const im=(u,t)=>u?`<a href="${u}" target="_blank"><img src="${u}" alt="${t} thực địa mẫu ${p.id}" loading="lazy" onerror="imgFail(this)">${t}</a>`:"";
  return `<div class="pp f"><h4>Mẫu thực địa #${p.id} – ${p.lop_phu}</h4>
+  ${peers.length>1?`<div class="same-point"><label>Phiếu tại vị trí này <select data-field-record aria-label="Chọn phiếu khảo sát tại vị trí này">${peers.map(x=>`<option value="${x.id}"${x.id===p.id?" selected":""}>Mẫu #${x.id} · ${x.nguoi}</option>`).join("")}</select></label></div>`:""}
+  ${designAudio(p.hieu_chinh_toa_do?.stt_diem_thiet_ke)}
   <div class="im">${im(p.anh_mau,"Ảnh mẫu")}${im(p.anh_duong,"Ảnh mặt đường")}</div>
   <div>Kết quả phân loại:<b><span class="bd ${ok?"ok":"no"}">${ok?"✓ Chính xác":"✗ Chưa chính xác"}</span></b></div>
   <div>Loại cây: <b>${typ}</b></div><div>Cây xuất hiện:<b>${p.loai_cay||"–"}</b></div>
   <div>Mức hạn (cấp bản đồ):<b>${p.cap_han} – ${nm(p.cap_han)}</b></div><div id="mp">Cấp hạn bản đồ tháng 3/${YEARS[idx]}:<b>…</b></div>
   <div>Hiện trạng:<b>${p.hien_trang||"–"}</b></div>${p.ghi_chu&&p.ghi_chu!=="Không"?`<div>Ghi chú:<b>${p.ghi_chu}</b></div>`:""}
   <div>Mẫu ${p.kich_thuoc||30}×${p.kich_thuoc||30} m · ${p.thoi_tiet}<b>${p.ngay} ${p.gio}</b></div>
-  <div>Người ghi:<b>${p.nguoi}</b></div><div>Tọa độ:<b>${p.nguon==="gps"?`GPS ±${p.sai_so} m`:"suy ra từ phương vị/khoảng cách"}</b></div>
-  ${p.ghi_am?`<div><audio controls preload="none" src="${p.ghi_am}"></audio></div>`:""}</div>`}
+  <div>Người ghi:<b>${p.nguoi}</b></div><div>Tọa độ:<b>${p.hieu_chinh_toa_do?`Ước tính · mẫu #${p.hieu_chinh_toa_do.stt_diem_thiet_ke}`:p.nguon==="gps"?`GPS ±${p.sai_so} m`:"suy ra từ phương vị/khoảng cách"}</b></div>
+  ${p.ghi_am?`<div><span>Ghi âm trong phiếu khảo sát</span><audio controls preload="none" aria-label="Ghi âm phiếu khảo sát ${p.id}" src="${p.ghi_am}"></audio></div>`:""}</div>`}
+function fieldPoints(){
+ const fl=$("fil").value,group=LAY[$("var").value].g;
+ return FD.filter(p=>p.lat!=null&&(!fl||p.danh_gia===fl)&&
+  (p.lop_phu==="Cây hàng năm"?$("ckFChn").checked:$("ckFCln").checked)&&
+  (!group||group==="CROPS"||(p.lop_phu==="Cây hàng năm"?"CHN":"CLN")===group));
+}
+function wireFieldPopup(popup,p,peers){
+ popup.fieldRecordId=p.id;
+ const selector=popup.getElement()?.querySelector("[data-field-record]");
+ if(selector)selector.onchange=()=>{
+  const selected=peers.find(x=>x.id===+selector.value);
+  if(!selected)return;
+  popup.setContent(fPopup(selected,peers));wireFieldPopup(popup,selected,peers);
+ };
+ const year=YEARS[idx];
+ px("CLASS",L.latLng(p.lat,p.lon),year).then(c=>{
+  if(!popup.isOpen()||popup.fieldRecordId!==p.id||year!==YEARS[idx])return;
+  const value=popup.getElement()?.querySelector("#mp b");
+  if(value)value.textContent=c?`${Math.round(c)} – ${nm(Math.round(c))}`:"–";
+ });
+}
 function drawF(){
- if(fLayer)map.removeLayer(fLayer);const fl=$("fil").value,pl=FD.filter(p=>p.lat!=null&&(!fl||p.danh_gia===fl));
- fLayer=L.layerGroup(pl.map(p=>L.marker([p.lat,p.lon],{pane:"pts",icon:L.divIcon({className:"",iconSize:[18,18],html:`<div class="pt ${p.lop_phu==="Cây hàng năm"?"chn":"cln"} ${p.danh_gia==="Chính xác"?"ok":"no"}"></div>`})})
-  .bindPopup(()=>fPopup(p),{maxWidth:320}).on("popupopen",async()=>{const c=await px("CLASS",L.latLng(p.lat,p.lon),YEARS[idx]),e=document.querySelector("#mp b");if(e)e.textContent=c?`${Math.round(c)} – ${nm(Math.round(c))}`:"–"})));
- $("nF").textContent=`(${pl.length}/${FD.length})`;if($("ckF").checked)fLayer.addTo(map);
+ if(fLayer)map.removeLayer(fLayer);const pl=fieldPoints(),groups=new Map();
+ pl.forEach(p=>{const key=p.lat+","+p.lon;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p)});
+ fLayer=L.layerGroup(pl.map(p=>{
+  const peers=groups.get(p.lat+","+p.lon);
+  return L.marker([p.lat,p.lon],{title:`Mẫu thực địa #${p.id} – ${p.lop_phu}`,alt:`Mẫu thực địa #${p.id}`,pane:"pts",icon:L.divIcon({className:"field-marker",iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-9],html:`<div class="pt ${p.lop_phu==="Cây hàng năm"?"chn":"cln"} ${p.danh_gia==="Chính xác"?"ok":"no"}"></div>`})})
+   .bindPopup(source=>{Object.assign(source.getPopup().options,samplePopupOptions());return fPopup(p,peers)},samplePopupOptions())
+   .on("popupopen",e=>wireFieldPopup(e.popup,p,peers));
+ }));
+ fLayer.maskGroup=LAY[$("var").value].g||null;$("nF").textContent=`(${pl.length}/${FD.length})`;if($("ckF").checked)fLayer.addTo(map);
 }
 function fieldTab(){
  const tot=FD.length,ok=FD.filter(p=>p.danh_gia==="Chính xác").length,by=t=>{const a=FD.filter(p=>p.lop_phu===t),k=a.filter(p=>p.danh_gia==="Chính xác").length;return [t,k,a.length]};
  const un=FD.filter(p=>p.lat==null);
- $("t2").innerHTML=`<div class="kpi"><div><b>${tot}</b><small>Mẫu điều tra</small></div><div><b>${f(ok/tot*100)}%</b><small>Phân loại chính xác</small></div><div><b>${tot-un.length}</b><small>Đã định vị</small></div></div>
+ $("t2").innerHTML=`<div class="kpi"><div><b>${tot}</b><small>Mẫu điều tra</small></div><div><b>${f(ok/tot*100)}%</b><small>Phân loại chính xác</small></div><div><b>${tot-un.length}</b><small>Vị trí hiển thị</small></div></div>
  <table><thead><tr><th>Lớp phủ</th><th>Chính xác</th><th>Tổng</th><th>%</th></tr></thead><tbody>${[by("Cây hàng năm"),by("Cây lâu năm")].map(([t,k,n])=>`<tr><td>${t}</td><td class="n">${k}</td><td class="n">${n}</td><td class="n">${f(k/n*100)}</td></tr>`).join("")}</tbody></table>
- <h4>Chưa hiển thị trên bản đồ (${un.length} mẫu)</h4><div class="p" style="color:#678">Chưa có tọa độ vị trí đứng nên chưa suy ra được tâm mẫu từ phương vị và khoảng cách.</div>
- <table><thead><tr><th>#</th><th>Lớp phủ</th><th>Cấp</th><th>Phương vị / K.cách</th><th>Kết quả</th></tr></thead><tbody>${un.map(p=>`<tr><td>${p.id}</td><td>${p.lop_phu.replace("Cây ","")}</td><td class="n">${p.cap_han}</td><td class="n">${p.phuong_vi!=null?p.phuong_vi+"° / "+p.khoang_cach+" m":"GPS ngoài ranh"}</td><td>${p.danh_gia==="Chính xác"?"✓":"✗"}</td></tr>`).join("")}</tbody></table>`}
+ <div class="p">${FD.filter(p=>p.nguon==="gps").length} mẫu giữ GPS gốc; ${FD.filter(p=>p.hieu_chinh_toa_do).length} mẫu dùng tọa độ ước tính, cần xác minh.</div>
+ <div${un.length?"":" hidden"}><h4>Chưa hiển thị trên bản đồ (${un.length} mẫu)</h4><div class="p" style="color:#678">Chưa có tọa độ vị trí đứng nên chưa suy ra được tâm mẫu từ phương vị và khoảng cách.</div>
+ <table><thead><tr><th>#</th><th>Lớp phủ</th><th>Cấp</th><th>Phương vị / K.cách</th><th>Kết quả</th></tr></thead><tbody>${un.map(p=>`<tr><td>${p.id}</td><td>${p.lop_phu.replace("Cây ","")}</td><td class="n">${p.cap_han}</td><td class="n">${p.phuong_vi!=null?p.phuong_vi+"° / "+p.khoang_cach+" m":"GPS ngoài ranh"}</td><td>${p.danh_gia==="Chính xác"?"✓":"✗"}</td></tr>`).join("")}</tbody></table></div>`}
 
 // Popup khi bấm vào bản đồ: đọc trực tiếp giá trị từ GeoTIFF
 map.on("click",async e=>{
@@ -259,25 +318,39 @@ const IC={globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.5 3
  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/>',dbl_l:'<path d="M13 6l-6 6 6 6M19 6l-6 6 6 6"/>',dbl_r:'<path d="M11 6l6 6-6 6M5 6l6 6-6 6"/>',
  print:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
  expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',compress:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'};
-const ico=(id,n)=>$(id).innerHTML=`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
+IC.prev='<path d="m15 6-6 6 6 6M5 6v12"/>';IC.next='<path d="m9 6 6 6-6 6M19 6v12"/>';IC.play='<path d="m9 5 11 7-11 7Z"/>';IC.pause='<path d="M9 5v14M15 5v14"/>';
+const ico=(id,n)=>$(id).innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+[["prev","prev"],["next","next"],["play","play"]].forEach(a=>ico(...a));
+document.querySelectorAll('[data-tip]').forEach(b=>{b.setAttribute('aria-label',b.dataset.tip);b.title=b.dataset.tip});
+["prev","next","play"].forEach(id=>$(id).setAttribute('aria-label',$(id).title));
+["bL","bX"].forEach(id=>{$(id).setAttribute('aria-controls','lp');$(id).setAttribute('aria-expanded','false')});
+$("panel-toggle").onclick=()=>{const min=$("panel").classList.toggle("min");$("panel-toggle").setAttribute("aria-expanded",!min);map.invalidateSize({pan:false});showFrame()};
 [["bC","globe"],["bL","layers"],["bX","dbl_l"],["bPr","print"],["bZi","plus"],["bZo","minus"],["bFs","expand"]].forEach(a=>ico(...a));
 function center(){const b=document.body.classList,fs=b.contains("fs");
- map.fitBounds(outline.getBounds(),fs?{padding:[30,30]}:{paddingTopLeft:[440,60],paddingBottomRight:[b.contains("po")?320:20,110]})}
-function togglePanel(){const on=document.body.classList.toggle("po");ico("bX",on?"dbl_r":"dbl_l");$("bX").dataset.tip=on?"Đóng bảng lớp":"Mở bảng lớp";setTimeout(showFrame,280)}
+ if(!outline)return;
+ const mobile=window.innerWidth<=820;
+ map.fitBounds(outline.getBounds(),fs?{padding:[30,30]}:mobile?{paddingTopLeft:[24,60],paddingBottomRight:[70,$("panel").classList.contains("min")?20:window.innerHeight*.38+20]}:{paddingTopLeft:[30,30],paddingBottomRight:[b.contains("po")?340:80,30]})}
+function syncLegendPosition(){
+ const el=$("legend"),dock=window.innerWidth<=1100&&document.body.classList.contains("po"),parent=dock?$("lp"):document.body;
+ if(el.parentNode!==parent){if(dock)$("lp").querySelector(".lh").after(el);else document.body.insertBefore(el,$("time"))}
+}
+window.addEventListener("resize",syncLegendPosition);
+function togglePanel(){const on=document.body.classList.toggle("po");ico("bX",on?"dbl_r":"dbl_l");$("bX").dataset.tip=on?"Đóng bảng lớp":"Mở bảng lớp";["bL","bX"].forEach(id=>$(id).setAttribute("aria-expanded",on));$("bX").setAttribute("aria-label",$("bX").dataset.tip);syncLegendPosition();setTimeout(showFrame,280)}
 function toggleFs(force){const b=document.body.classList,on=force!==undefined?force:!b.contains("fs");b.toggle("fs",on);
  if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
  if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- ico("bFs",on?"compress":"expand");$("bFs").dataset.tip=on?"Thoát toàn màn hình":"Toàn màn hình";setTimeout(()=>{map.invalidateSize();showFrame()},200)}
+ ico("bFs",on?"compress":"expand");$("bFs").dataset.tip=on?"Thoát toàn màn hình":"Toàn màn hình";$("bFs").setAttribute("aria-label",$("bFs").dataset.tip);setTimeout(()=>{map.invalidateSize();showFrame()},200)}
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("fs"))toggleFs(false)});
 $("bC").onclick=center;$("bL").onclick=$("bX").onclick=togglePanel;$("bZi").onclick=()=>map.zoomIn();$("bZo").onclick=()=>map.zoomOut();$("bFs").onclick=()=>toggleFs();
-$("bPr").onclick=()=>{$("pdlg").classList.toggle("on");showFrame()};
+$("bPr").setAttribute("aria-controls","pdlg");$("bPr").setAttribute("aria-expanded","false");
+$("bPr").onclick=()=>{const on=$("pdlg").classList.toggle("on");$("bPr").setAttribute("aria-expanded",on);showFrame()};
 ["pgS","pgO"].forEach(i=>$(i).onchange=showFrame);$("pgGo").onclick=generate;
 
 const PAGES={A5:[210,148],A4:[297,210],A3:[420,297]};
 const pgeom=()=>{const [w,h]=PAGES[$("pgS").value];return $("pgO").value==="L"?[w,h]:[h,w]};
 function frame(){const r=$("map").getBoundingClientRect(),[w,h]=pgeom(),a=w/h;let W=r.width*.86,H=W/a;if(H>r.height*.8){H=r.height*.8;W=H*a}
  return {x:(r.width-W)/2,y:(r.height-H)/2,w:W,h:H}}
-function showFrame(){const fr=frame(),e=$("pframe");Object.assign(e.style,{left:fr.x+"px",top:fr.y+"px",width:fr.w+"px",height:fr.h+"px",display:$("pdlg").classList.contains("on")?"block":"none"})}
+function showFrame(){const fr=frame(),r=$("map").getBoundingClientRect(),e=$("pframe");Object.assign(e.style,{left:(r.left+fr.x)+"px",top:(r.top+fr.y)+"px",width:fr.w+"px",height:fr.h+"px",display:$("pdlg").classList.contains("on")?"block":"none"})}
 
 async function makePDF(cv,pw,ph){
  const jb=await new Promise(r=>cv.toBlob(r,"image/jpeg",.92)),jpg=new Uint8Array(await jb.arrayBuffer()),enc=new TextEncoder(),parts=[],off=[];let len=0;
@@ -307,7 +380,7 @@ async function generate(){
    ring.forEach(([lo,la],i)=>{const [a,b]=P(L.latLng(la,lo));i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.strokeStyle="#0b2f66";x.lineWidth=2.5*s;x.stroke()})));
   if($("ckD").checked&&DM)DM.features.forEach(ft=>{const [a,b]=P(L.latLng(ft.geometry.coordinates[1],ft.geometry.coordinates[0]));
    x.beginPath();x.arc(a,b,4*s,0,7);x.fillStyle=ft.properties.nhom==="CHN"?"#fff":"#9aa";x.fill();x.strokeStyle="#222";x.lineWidth=1.5*s;x.stroke()});
-  if($("ckF").checked){const fl=$("fil").value;FD.filter(p=>p.lat!=null&&(!fl||p.danh_gia===fl)).forEach(p=>{const [a,b]=P(L.latLng(p.lat,p.lon)),r=9*s;
+  if($("ckF").checked){fieldPoints().forEach(p=>{const [a,b]=P(L.latLng(p.lat,p.lon)),r=9*s;
    x.beginPath();if(p.lop_phu==="Cây hàng năm")x.arc(a,b,r,0,7);else if(x.roundRect)x.roundRect(a-r,b-r,2*r,2*r,3*s);else x.rect(a-r,b-r,2*r,2*r);
    x.fillStyle=p.danh_gia==="Chính xác"?"#1fa34a":"#e11d48";x.fill();x.strokeStyle="#fff";x.lineWidth=2*s;x.stroke()})}
   // Tiêu đề, chú giải, nguồn
@@ -316,7 +389,7 @@ async function generate(){
   FT(24,700);let tw=x.measureText(ttl).width;FT(15);tw=Math.max(tw,x.measureText(sub).width);
   box(20*k,20*k,tw+36*k,66*k,.92);x.textBaseline="alphabetic";FT(24,700);x.fillStyle="#1a4f8a";x.fillText(ttl,38*k,52*k);FT(15);x.fillStyle="#223";x.fillText(sub,38*k,74*k);
   const L_=LAY[v],rows=(L_.cls||v==="TVDI")?CLS.slice().reverse().map(c=>({col:c.col,t:`${c.n} (TVDI ${c.r})`})):null;
-  const fld=$("ckF").checked?[{shape:"c",col:"#1fa34a",t:"Cây hàng năm – chính xác"},{shape:"s",col:"#e11d48",t:"Cây lâu năm – chưa chính xác"}]:[];
+  const nRef=fieldPoints().filter(p=>p.hieu_chinh_toa_do).length, fld=$("ckF").checked?[{shape:"c",col:"#1fa34a",t:"Cây hàng năm – chính xác"},{shape:"s",col:"#e11d48",t:"Cây lâu năm – chưa chính xác"},...(nRef?[{shape:null,col:"#fff",t:nRef+" điểm dùng tọa độ ước tính"}]:[])]:[];
   FT(14);const lw=Math.max(...(rows||[{t:"0000000000000"}]).concat(fld).map(r=>x.measureText(r.t).width),x.measureText("CHÚ GIẢI").width)+84*k,rh=24*k,
    lh=34*k+(rows?rows.length*rh:44*k)+(fld.length?fld.length*rh+8*k:0),lx=W-lw-20*k,ly=H-lh-52*k;
   box(lx,ly,lw,lh,.94);x.fillStyle="#4f82b4";x.fillRect(lx,ly,lw,28*k);FT(15,700);x.fillStyle="#fff";x.fillText("CHÚ GIẢI",lx+12*k,ly+20*k);
@@ -324,7 +397,7 @@ async function generate(){
   if(rows)rows.forEach(r=>{x.fillStyle=r.col;x.fillRect(lx+12*k,cy+4*k,40*k,16*k);x.fillStyle="#223";x.fillText(r.t,lx+62*k,cy+18*k);cy+=rh});
   else{const g=x.createLinearGradient(lx+12*k,0,lx+lw-12*k,0);L_.stops.forEach((c,i)=>g.addColorStop(i/(L_.stops.length-1),c));x.fillStyle=g;x.fillRect(lx+12*k,cy+6*k,lw-24*k,16*k);
    x.fillStyle="#223";x.fillText(L_.min+L_.u,lx+12*k,cy+40*k);x.textAlign="right";x.fillText(L_.max+L_.u,lx+lw-12*k,cy+40*k);x.textAlign="left";cy+=44*k}
-  if(fld.length){cy+=8*k;fld.forEach(r=>{x.fillStyle=r.col;x.strokeStyle="#fff";x.lineWidth=2*k;x.beginPath();if(r.shape==="c")x.arc(lx+32*k,cy+12*k,8*k,0,7);else x.rect(lx+24*k,cy+4*k,16*k,16*k);x.fill();x.stroke();
+  if(fld.length){cy+=8*k;fld.forEach(r=>{x.fillStyle=r.col;x.strokeStyle="#fff";x.lineWidth=2*k;x.beginPath();if(r.shape==="c")x.arc(lx+32*k,cy+12*k,8*k,0,7);else if(r.shape)x.rect(lx+24*k,cy+4*k,16*k,16*k);if(r.shape){x.fill();x.stroke()};
    x.fillStyle="#223";x.fillText(r.t,lx+62*k,cy+18*k);cy+=rh})}
   const nd=ST.nam[idx].ngay_anh.split("-").reverse().join("/"),ft=`Nền: © OpenStreetMap contributors / Esri · Dữ liệu: Landsat, Google Earth Engine · Ảnh vệ tinh ngày ${nd} · In ngày ${new Date().toLocaleDateString("vi-VN")}`;
   FT(12);const fw=x.measureText(ft).width;box(20*k,H-38*k,fw+20*k,26*k,.85);x.fillStyle="#345";x.fillText(ft,30*k,H-20*k);
@@ -337,28 +410,38 @@ async function generate(){
 
 const go=i=>{idx=(i+10)%10;show()};
 $("prev").onclick=()=>go(idx-1);$("next").onclick=()=>go(idx+1);$("rng").oninput=e=>go(+e.target.value);
-$("play").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("play").textContent="▶"}else{$("play").textContent="⏸";timer=setInterval(()=>go(idx+1),1800)}};
+$("play").onclick=()=>{if(timer){clearInterval(timer);timer=null;ico("play","play");$("play").setAttribute("aria-label","Phát diễn biến theo năm");$("play").title="Phát"}else{ico("play","pause");$("play").setAttribute("aria-label","Tạm dừng");$("play").title="Tạm dừng";timer=setInterval(()=>go(idx+1),1800)}};
 $("var").onchange=show;
 $("op").oninput=e=>{$("ov").textContent=e.target.value;layer&&layer.setOpacity(e.target.value/100)};
 $("base").onchange=e=>{map.removeLayer(base);base=bases[e.target.value].addTo(map);base.bringToBack()};
-$("fil").onchange=drawF;window.addEventListener("resize",showFrame);
-$("ckF").onchange=e=>{e.target.checked?fLayer.addTo(map):map.removeLayer(fLayer);legend($("var").value)};
+$("fil").onchange=()=>{drawF();legend($("var").value)};window.addEventListener("resize",showFrame);
+["ckFChn","ckFCln"].forEach(id=>$(id).onchange=()=>{drawF();legend($("var").value)});
+$("ckF").onchange=e=>{
+ ["ckFChn","ckFCln"].forEach(id=>$(id).disabled=!e.target.checked);
+ e.target.checked?fLayer.addTo(map):map.removeLayer(fLayer);legend($("var").value);
+};
 $("ckD").onchange=e=>e.target.checked?dLayer.addTo(map):map.removeLayer(dLayer);
 $("ckR").onchange=e=>e.target.checked?outline.addTo(map):map.removeLayer(outline);
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
- document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id===b.dataset.t))});
-$("ticks").innerHTML=YEARS.map((y,i)=>`<span onclick="go(${i})">${y}</span>`).join("");
+document.querySelectorAll(".tabs button").forEach((b,i)=>{
+ b.id="tab-"+b.dataset.t;b.setAttribute("role","tab");b.setAttribute("aria-controls",b.dataset.t);b.setAttribute("aria-selected",i===0);b.tabIndex=i===0?0:-1;
+ const tab=$(b.dataset.t);tab.setAttribute("role","tabpanel");tab.setAttribute("aria-labelledby",b.id);
+ b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b);x.tabIndex=x===b?0:-1});document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id===b.dataset.t))};
+ b.onkeydown=e=>{const buttons=[...document.querySelectorAll(".tabs button")];let next;if(e.key==="ArrowRight")next=(i+1)%3;else if(e.key==="ArrowLeft")next=(i+2)%3;else if(e.key==="Home")next=0;else if(e.key==="End")next=2;else return;e.preventDefault();buttons[next].click();buttons[next].focus()};
+});
+$("ticks").innerHTML=YEARS.map((y,i)=>`<button type="button" onclick="go(${i})" aria-label="Năm ${y}">${y}</button>`).join("");
 
 (async()=>{
- const j=u=>fetch(u).then(r=>r.json());
+ const j=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Không tải được "+u+": "+r.status);return r.json()});
  [ST,FD]=await Promise.all([j("data/thong_ke.json"),j("data/thuc_dia.json")]);
- const [gj,dm]=await Promise.all([j("data/ranh.geojson"),j("data/diem_thiet_ke.geojson")]);
+ const [gj,dm,recordings]=await Promise.all([j("data/ranh.geojson"),j("data/diem_thiet_ke.geojson"),j("data/ghi_am/manifest.json").catch(e=>{console.warn("Không tải được danh sách ghi âm",e);return []})]);
+ AUDIO=recordings;
  GJ=gj;DM=dm;outline=L.geoJSON(gj,{style:{color:"#0b2f66",weight:2.5,fill:false},interactive:false}).addTo(map);
  dLayer=L.geoJSON(dm,{pointToLayer:(f,ll)=>L.circleMarker(ll,{pane:"pts",radius:4,color:"#222",weight:1.5,fillColor:f.properties.nhom==="CHN"?"#fff":"#9aa",fillOpacity:1,bubblingMouseEvents:false}),
-  onEachFeature:(f,l)=>l.bindPopup(`<div class="pp s"><h4>Điểm mẫu thiết kế #${f.properties.stt}</h4><div>Nhóm:<b>${f.properties.nhom==="CHN"?"Cây hàng năm":"Cây lâu năm"}</b></div><div>TVDI:<b>${f.properties.tvdi}</b></div><div>Năm hạn:<b>${f.properties.nam}</b></div></div>`)});
+  onEachFeature:(f,l)=>l.bindPopup(source=>{Object.assign(source.getPopup().options,samplePopupOptions());return `<div class="pp s"><h4>Điểm mẫu thiết kế #${f.properties.stt}</h4><div>Nhóm:<b>${f.properties.nhom==="CHN"?"Cây hàng năm":"Cây lâu năm"}</b></div><div>TVDI:<b>${f.properties.tvdi}</b></div><div>Năm hạn:<b>${f.properties.nam}</b></div>${designAudio(f.properties.stt)}</div>`},samplePopupOptions())});
  center();
  drawF();fieldTab();show();
-})();
+})().catch(e=>{console.error(e);$("map-status").hidden=false;$("map-status").classList.add("error");$("map-status").textContent="Không tải được dữ liệu ban đầu. Vui lòng tải lại trang."});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.body.classList.contains("po"))togglePanel();$("pdlg").classList.remove("on");$("bPr").setAttribute("aria-expanded","false");showFrame()}});
 </script>
 </body>
 </html>

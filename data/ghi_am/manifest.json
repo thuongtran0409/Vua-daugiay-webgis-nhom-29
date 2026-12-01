@@ -1,0 +1,53 @@
+[
+  {
+    "drive_id": "1tc2IGEJBCdlKpuRyIARpscHVQCEX-TJn",
+    "drive_url": "https://drive.google.com/file/d/1tc2IGEJBCdlKpuRyIARpscHVQCEX-TJn/view",
+    "ten_tep_goc": "DL  Đức mẫu 21 ( STT 32 ).m4a",
+    "nguoi": "Đức",
+    "tep": "data/ghi_am/duc-stt-32.m4a",
+    "sha256": "2378901a0716144ffbb3fa2a3fc5e5cdbdc84d85dcf893c2cc5bc9f6d73ecf92",
+    "thoi_luong_giay": 40.7034,
+    "stt_diem_thiet_ke": 32,
+    "doi_chieu": {
+      "tep": "chia_mau_DAGIS.xlsx",
+      "sha256": "4528697c231be083a71c6095537c40cf1b042b4236df8e61c4ad99f8760c5e2a",
+      "sheet": "Đức",
+      "cot": "stt",
+      "gia_tri": 32
+    }
+  },
+  {
+    "drive_id": "1yhT-kJ4uZdTQgmaXjsKQGA_qupIaAJ9d",
+    "drive_url": "https://drive.google.com/file/d/1yhT-kJ4uZdTQgmaXjsKQGA_qupIaAJ9d/view",
+    "ten_tep_goc": "DL  Đức mẫu 16 ( STT 85 ).m4a",
+    "nguoi": "Đức",
+    "tep": "data/ghi_am/duc-stt-85.m4a",
+    "sha256": "fdbb3b01e6e010f13fee1b386eb7e0c56f7bb68d1b1f21e0f65da8c4bb776fb9",
+    "thoi_luong_giay": 22.0583,
+    "stt_diem_thiet_ke": 85,
+    "doi_chieu": {
+      "tep": "chia_mau_DAGIS.xlsx",
+      "sha256": "4528697c231be083a71c6095537c40cf1b042b4236df8e61c4ad99f8760c5e2a",
+      "sheet": "Đức",
+      "cot": "stt",
+      "gia_tri": 85
+    }
+  },
+  {
+    "drive_id": "1a1nBJPckiZcFHrW7VZYn0Gc4QXCD0Ex2",
+    "drive_url": "https://drive.google.com/file/d/1a1nBJPckiZcFHrW7VZYn0Gc4QXCD0Ex2/view",
+    "ten_tep_goc": "DL hoan mẫu 33 ( STT 64 ).m4a",
+    "nguoi": "Hoan",
+    "tep": "data/ghi_am/hoan-stt-64.m4a",
+    "sha256": "716302b61b26857e68c3920a4dc255cd522cd22b640b49a8c482bec2d2894c0a",
+    "thoi_luong_giay": 44.01,
+    "stt_diem_thiet_ke": 64,
+    "doi_chieu": {
+      "tep": "chia_mau_DAGIS.xlsx",
+      "sha256": "4528697c231be083a71c6095537c40cf1b042b4236df8e61c4ad99f8760c5e2a",
+      "sheet": "Hoan",
+      "cot": "stt",
+      "gia_tri": 64
+    }
+  }
+]
