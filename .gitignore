@@ -3,3 +3,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+/data/form-1__nhom-29_gps_goc.csv
+/data/thuc_dia_truoc_hieu_chinh.json
+/data/bao_cao_toa_do_csv.csv
+/data/bao_cao_hieu_chinh_toa_do.csv
