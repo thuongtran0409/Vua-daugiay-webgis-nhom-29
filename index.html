@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bản đồ hạn hán xã Dầu Giây</title>
+<title>Bản đồ hạn hán phường Dầu Giây</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--blue:#17634d;--navy:#174c3c;--pale:#e6f2eb;--red:#b4232d;--ink:#29332f;--foreground:#29332f;--muted:#56625c;--line:#dce2dd;--shadow:0 2px 8px #0002;--radius:3px;--sidebar:320px;--header:52px;--timeline:64px}
@@ -21,6 +21,11 @@ table{width:calc(100% - 32px);margin:12px 16px;border-collapse:collapse;font-siz
 #map-status{position:absolute;z-index:1200;bottom:80px;left:calc(50% + 160px);transform:translateX(-50%);max-width:calc(100% - 352px);padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:3px;font-size:13px}#map-status[hidden]{display:none}#map-status.error{color:var(--red);border-color:#edc3c6;line-height:1.6;width:480px}.leaflet-popup-content-wrapper{padding:0;border-radius:3px;overflow:hidden}.leaflet-popup-content{margin:0;width:300px!important}.pp h4{margin:0;padding:12px 14px;font-size:14px}.pp.s h4{background:#f5ebc3}.pp.f h4{background:var(--blue);color:#fff}.pp div{padding:6px 14px;font-size:13px;line-height:1.5}.pp div b{float:right;margin-left:12px;text-align:right;max-width:170px}.pp .im{display:flex;gap:6px;padding:10px 14px 2px}.pp .im a{flex:1;font-size:11px;color:var(--muted);text-align:center}.pp .im img{width:100%;height:105px;object-fit:cover;background:#eee;display:block;border-radius:6px}.bd{display:inline-block;padding:2px 7px;border-radius:3px;color:#fff;font-weight:600;float:none!important}.bd.ok{background:#15803d}.bd.no{background:#be123c}.pp .same-point select{display:block;width:100%;margin-top:6px}.pp .same-point{border-bottom:1px solid var(--line);padding-block:10px}.pp audio{width:100%;height:30px}.pp .scroll{max-height:170px;overflow:auto}
 /* Dock the same legend in the layer panel so it cannot cover the statistics. */
 #lp #legend{position:static;width:auto;max-height:none;margin:12px;box-shadow:none;transform:none}
+#sources{position:fixed;inset:68px 68px auto auto;margin:0;width:min(400px,calc(100vw - 80px));max-height:calc(100% - 84px);overflow:auto;padding:16px;background:#fff;color:var(--ink);border:1px solid #cbd3cd;border-radius:var(--radius);box-shadow:var(--shadow);font-size:13px;line-height:1.5}
+#tools:has(#sources:popover-open) #bSources{background:var(--pale)}
+#sources header{display:flex;align-items:center;justify-content:space-between;gap:12px}#sources h2{margin:0;font-size:15px}#sources p{margin:4px 0 12px}#sources a{color:var(--blue);font-weight:600}#sources code{overflow-wrap:anywhere}#sources p:last-child{margin-bottom:0;color:var(--muted)}
+@media(min-width:821px){body.po #sources{right:348px}}
+body.fs #sources{top:16px}
 
 .kpi div:first-child{padding-left:0}.kpi div:last-child{padding-right:0;border-right:0}
 #panel.min{bottom:auto}body:has(#panel.min) #map{left:0}
@@ -34,6 +39,7 @@ body.fs #map{inset:0}body.fs #tools{top:16px}
  #panel.min{top:auto;bottom:var(--timeline)}#panel .bar{min-height:40px;padding:10px 12px}
  #legend{top:76px;bottom:auto;left:12px;right:auto;width:min(360px,calc(100% - 80px));max-height:max(44px,calc(62vh - 160px))}
  #tools{top:76px;right:12px}body.po #tools{right:12px}.tb{width:44px;height:44px}
+ #sources{top:76px;max-height:calc(100% - 88px)}
  #lp{top:var(--header);bottom:var(--timeline);right:68px;width:min(320px,calc(100% - 80px));border:1px solid #cbd3cd;z-index:1110}
  #time{height:var(--timeline);padding:6px 12px;gap:6px;display:grid;grid-template-columns:44px 44px 44px 1fr;grid-template-rows:28px 28px}
  #time>button{grid-row:1 / 3;width:44px;height:44px}#track{grid-column:4;grid-row:2;height:28px;margin:0 3px}#rng{top:0;min-height:28px}
@@ -83,9 +89,9 @@ body {
 </style>
 </head>
 <body>
-<div id="map" role="region" aria-label="Bản đồ hạn hán xã Dầu Giây"></div>
+<div id="map" role="region" aria-label="Bản đồ hạn hán phường Dầu Giây"></div>
 <div id="map-status" role="status" aria-live="polite">Đang tải dữ liệu bản đồ…</div>
-<header id="brand"><div><h1>Bản đồ hạn hán xã Dầu Giây</h1><p>Chỉ số TVDI tháng 3 · Giai đoạn 2016–2025 · Đồng Nai</p></div><span class="source-tag">Nguồn: Landsat / Google Earth Engine</span></header>
+<header id="brand"><div><h1>Bản đồ hạn hán phường Dầu Giây</h1><p>Chỉ số TVDI tháng 3 · Giai đoạn 2016–2025 · Đồng Nai</p></div><span class="source-tag">Nguồn: Landsat / Google Earth Engine</span></header>
 
 <div id="panel">
   <button class="bar" id="panel-toggle" aria-expanded="true" aria-controls="panel-body"><span>Thông tin hạn hán</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
@@ -110,6 +116,15 @@ body {
       <div class="rw"><label for="pgD">DPI</label><select id="pgD"><option>96</option><option>150</option><option selected>300</option></select></div>
       <button class="go" id="pgGo">Tạo bản in</button><p>Khung nét đứt trên bản đồ là vùng sẽ được in. Phóng to bản đồ để ảnh nét hơn.</p>
     </div></div>
+  <div class="tg"><button class="tb" id="bSources" data-tip="Nguồn" popovertarget="sources"></button></div>
+  <section id="sources" popover aria-labelledby="sources-title">
+    <header><h2 id="sources-title">Nguồn Google Earth Engine</h2><button class="tb" id="closeSources" aria-label="Đóng bảng nguồn" popovertarget="sources" popovertargetaction="hide"></button></header>
+    <a href="https://code.earthengine.google.com/ee61c3a0e908d05aabce24dd3485f92e" target="_blank" rel="noopener noreferrer">Chọn tháng hạn nhất (phường Dầu Giây)</a>
+    <p>Xếp hạng 12 tháng theo 6 chỉ tiêu thiếu hụt nước trung bình 1981-2025 (mưa CHIRPS, mưa tích lũy 3 tháng, P-PET tháng và 3 tháng, thiếu hụt nước và độ ẩm đất TerraClimate); độ tin cậy bằng bootstrap theo năm; ràng buộc có đủ ảnh Landsat 8/9 sạch mây 2016-2025. Bản lưu: <code>tools/gee/thang_han_nhat.js</code>.</p>
+    <a href="https://code.earthengine.google.com/9bd896f5a894d4e337d3f5debb668b3e" target="_blank" rel="noopener noreferrer">NDVI - LST - TVDI tháng 3, 2016-2025 (phường Dầu Giây)</a>
+    <p>Tính NDVI, nhiệt độ bề mặt (LST) và chỉ số hạn TVDI từ tam giác Ts-NDVI trên ảnh Landsat 8/9 (bổ sung Landsat 7, nội suy có đánh dấu nguồn); phân 5 cấp hạn; mặt nạ cây hàng năm/lâu năm bằng Dynamic World; kiểm chứng với SPI-3; chọn điểm mẫu thực địa vùng hạn nhất. Bản lưu: <code>tools/gee/tvdi_thang3.js</code>.</p>
+    <p>Để mở hai tập lệnh, bạn cần tài khoản Google có quyền truy cập Earth Engine.</p>
+  </section>
   <div class="tg"><button class="tb" id="bZi" data-tip="Phóng to"></button><button class="tb" id="bZo" data-tip="Thu nhỏ"></button></div>
   <div class="tg"><button class="tb" id="bFs" data-tip="Toàn màn hình"></button></div>
 </div>
@@ -119,7 +134,7 @@ body {
   <details open><summary>Dữ liệu hạn hán</summary>
     <label class="l" for="var">Lớp dữ liệu</label>
     <select id="var">
-      <option value="CLASS">Phân cấp hạn – toàn xã</option>
+      <option value="CLASS">Phân cấp hạn – toàn phường</option>
       <option value="CLASS_CROPS">Phân cấp hạn – cả cây hàng năm và lâu năm (ổn định)</option>
       <option value="CLASS_CHN">Phân cấp hạn – cây hàng năm (ổn định)</option>
       <option value="CLASS_CLN">Phân cấp hạn – cây lâu năm (ổn định)</option>
@@ -139,7 +154,7 @@ body {
   </details>
   <details open><summary>Bản đồ nền</summary>
     <select id="base" aria-label="Bản đồ nền"><option value="osm">OpenStreetMap</option><option value="sat">Ảnh vệ tinh</option></select>
-    <label class="ck"><input type="checkbox" id="ckR" checked> Ranh xã Dầu Giây</label>
+    <label class="ck"><input type="checkbox" id="ckR" checked> Ranh phường Dầu Giây</label>
   </details>
 </div>
 
@@ -159,7 +174,7 @@ const YEARS=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
 // Cấp hạn 1–5 theo TVDI: <0.2 | 0.2–0.4 | 0.4–0.6 | 0.6–0.8 | ≥0.8 (khớp raster TVDI_CLASS của GEE)
 const CLS=[{c:1,k:"am_uot",n:"Ẩm ướt",col:"#2b83ba",r:"< 0.2"},{c:2,k:"khong_han",n:"Không hạn",col:"#7bc96f",r:"0.2 – 0.4"},
  {c:3,k:"han_nhe",n:"Hạn nhẹ",col:"#ffd400",r:"0.4 – 0.6"},{c:4,k:"han_tb",n:"Hạn trung bình",col:"#ff8c1a",r:"0.6 – 0.8"},{c:5,k:"han_nang",n:"Hạn nặng",col:"#d7191c",r:"≥ 0.8"}];
-const LAY={CLASS:{t:"toàn xã",cls:1,g:null},CLASS_CROPS:{t:"cây hàng năm và lâu năm (ổn định)",cls:1,g:"CROPS"},CLASS_CHN:{t:"cây hàng năm (ổn định)",cls:1,g:"CHN"},CLASS_CLN:{t:"cây lâu năm (ổn định)",cls:1,g:"CLN"},
+const LAY={CLASS:{t:"toàn phường",cls:1,g:null},CLASS_CROPS:{t:"cây hàng năm và lâu năm (ổn định)",cls:1,g:"CROPS"},CLASS_CHN:{t:"cây hàng năm (ổn định)",cls:1,g:"CHN"},CLASS_CLN:{t:"cây lâu năm (ổn định)",cls:1,g:"CLN"},
  TVDI:{t:"TVDI",min:0,max:1,stops:CLS.map(c=>c.col),u:""},LST:{t:"LST",min:20,max:45,u:"°C",stops:["#2c7bb6","#abd9e9","#ffffbf","#fdae61","#d7191c"]},
  NDVI:{t:"NDVI",min:0,max:1,u:"",stops:["#a6611a","#dfc27d","#f5f5b5","#80cdc1","#018571"]}};
 proj4.defs("EPSG:32648","+proj=utm +zone=48 +datum=WGS84 +units=m +no_defs");
@@ -196,10 +211,10 @@ async function show(){
 }
 
 function stats(){
- const y=YEARS[idx],d=ST.nam[idx],v=$("var").value,g=LAY[v].g,gd=g&&ST.nhom[g][y],ten=LAY[v].cls?LAY[v].t:"toàn xã";
+ const y=YEARS[idx],d=ST.nam[idx],v=$("var").value,g=LAY[v].g,gd=g&&ST.nhom[g][y],ten=LAY[v].cls?LAY[v].t:"toàn phường";
  $("sub").textContent=`Tháng 3/${y} · ${ten}`;
  $("upd").textContent="Ảnh vệ tinh ngày: "+d.ngay_anh.split("-").reverse().join("/")+" ("+d.ds_cam_bien.split(";")[0]+(d.so_anh_ghep>1?`, ghép ${d.so_anh_ghep} ảnh`:"")+")";
- $("kpi").innerHTML=g?`<div><b>${f(gd.tvdi_mean,2)}</b><small>TVDI TB nhóm</small></div><div><b>${gd.tvdi_chenh_xa>0?"+":""}${f(gd.tvdi_chenh_xa,2)}</b><small>so với xã</small></div><div><b>${f(gd.pct_han_tb_nang)}%</b><small>Hạn TB + nặng</small></div>`
+ $("kpi").innerHTML=g?`<div><b>${f(gd.tvdi_mean,2)}</b><small>TVDI TB nhóm</small></div><div><b>${gd.tvdi_chenh_xa>0?"+":""}${f(gd.tvdi_chenh_xa,2)}</b><small>so với phường</small></div><div><b>${f(gd.pct_han_tb_nang)}%</b><small>Hạn TB + nặng</small></div>`
   :`<div><b>${f(d.tvdi_mean,2)}</b><small>TVDI TB</small></div><div><b>${f(d.lst_mean)}°C</b><small>LST TB</small></div><div><b>${f(d.ndvi_mean,2)}</b><small>NDVI TB</small></div>`;
  let w="";if(d.do_tin_cay!=="A")w=`Độ tin cậy ảnh năm này: <b>${d.do_tin_cay}</b> – ${d.so_anh_ghep>1?"ghép "+d.so_anh_ghep+" ảnh ("+d.ds_ngay_anh.replace(/;/g,", ")+")":"1 ảnh"}, nội suy ${f(d.pct_noi_suy)}% diện tích. Cần thận trọng khi so sánh.`;
  $("warn").innerHTML=w?`<div class="warn"><strong>Lưu ý dữ liệu:</strong> ${w}</div>`:"";
@@ -232,10 +247,10 @@ function charts(){
   +YEARS.map((y,i)=>`<text x="${X(i)}" y="${H-6}" font-size="10" text-anchor="middle" fill="${i===idx?"#d69a00":"#567"}" font-weight="${i===idx?700:400}">${String(y).slice(2)}</text>`).join("");
  let s1=ax(100,v=>Math.round(v)+"%");
  YEARS.forEach((y,i)=>{let acc=0;CLS.forEach(c=>{const p=ST.nam[i]["pct_"+c.k],h=ph*p/100;acc+=h;s1+=`<rect x="${X(i)-bw*.38}" width="${bw*.76}" y="${m.t+ph-acc}" height="${h}" fill="${c.col}"/>`})});
- const lines=[["Toàn xã","#222",i=>ST.nam[i].tvdi_mean],["Cây hàng năm","#e67e22",i=>ST.nhom.CHN[YEARS[i]].tvdi_mean],["Cây lâu năm","#1b7f3b",i=>ST.nhom.CLN[YEARS[i]].tvdi_mean]];
+ const lines=[["Toàn phường","#222",i=>ST.nam[i].tvdi_mean],["Cây hàng năm","#e67e22",i=>ST.nhom.CHN[YEARS[i]].tvdi_mean],["Cây lâu năm","#1b7f3b",i=>ST.nhom.CLN[YEARS[i]].tvdi_mean]];
  let s2=ax(1,v=>v.toFixed(2));
  lines.forEach(([n,c,fn])=>{s2+=`<polyline fill="none" stroke="${c}" stroke-width="2" points="${YEARS.map((y,i)=>X(i)+","+(m.t+ph*(1-fn(i)))).join(" ")}"/>`+YEARS.map((y,i)=>`<circle cx="${X(i)}" cy="${m.t+ph*(1-fn(i))}" r="${i===idx?4:2.5}" fill="${c}"/>`).join("")});
- $("t1").innerHTML=`<h4>Cơ cấu diện tích theo cấp hạn (% toàn xã)</h4><svg role="img" aria-label="Biểu đồ cơ cấu cấp hạn theo năm từ 2016 đến 2025" viewBox="0 0 ${W} ${H}" width="100%" style="padding:0 12px;box-sizing:border-box">${s1}</svg>
+ $("t1").innerHTML=`<h4>Cơ cấu diện tích theo cấp hạn (% toàn phường)</h4><svg role="img" aria-label="Biểu đồ cơ cấu cấp hạn theo năm từ 2016 đến 2025" viewBox="0 0 ${W} ${H}" width="100%" style="padding:0 12px;box-sizing:border-box">${s1}</svg>
   <div class="p">${CLS.map(c=>`<span class="sw" style="background:${c.col}"></span>${c.n}&nbsp; `).join("")}</div>
   <h4>TVDI trung bình theo năm</h4><svg role="img" aria-label="Biểu đồ TVDI trung bình theo năm từ 2016 đến 2025" viewBox="0 0 ${W} ${H}" width="100%" style="padding:0 12px;box-sizing:border-box">${s2}</svg>
   <div class="p">${lines.map(([n,c])=>`<span class="sw" style="background:${c}"></span>${n}&nbsp; `).join("")}</div>
@@ -309,7 +324,7 @@ map.on("click",async e=>{
  const y=YEARS[idx],o={};for(const v of["TVDI","CLASS","CLASS_CHN","CLASS_CLN","LST","NDVI"])o[v]=await px(v,e.latlng,y);
  if(o.CLASS==null)return;const c=CLS[Math.round(o.CLASS)-1];
  const loai=o.CLASS_CHN!=null?"Cây hàng năm (ổn định)":o.CLASS_CLN!=null?"Cây lâu năm (ổn định)":"Khác / không ổn định";
- L.popup().setLatLng(e.latlng).setContent(`<div class="pp s"><h4>Xã Dầu Giây – tháng 3/${y}</h4><div>Cấp hạn:<b style="color:${c.col==="#ffd400"?"#b59400":c.col}">${c.n}</b></div>
+ L.popup().setLatLng(e.latlng).setContent(`<div class="pp s"><h4>Phường Dầu Giây – tháng 3/${y}</h4><div>Cấp hạn:<b style="color:${c.col==="#ffd400"?"#b59400":c.col}">${c.n}</b></div>
   <div>TVDI:<b>${o.TVDI==null?"–":f(o.TVDI,2)}</b></div><div>Loại đất:<b>${loai}</b></div>
   <div>Nhiệt độ bề mặt:<b>${o.LST==null?"–":f(o.LST)+" °C"}</b></div><div>NDVI:<b>${o.NDVI==null?"–":f(o.NDVI,2)}</b></div></div>`).openOn(map)});
 
@@ -317,6 +332,7 @@ map.on("click",async e=>{
 const IC={globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18"/>',
  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/>',dbl_l:'<path d="M13 6l-6 6 6 6M19 6l-6 6 6 6"/>',dbl_r:'<path d="M11 6l6 6-6 6M5 6l6 6-6 6"/>',
  print:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ book:'<path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',
  expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',compress:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'};
 IC.prev='<path d="m15 6-6 6 6 6M5 6v12"/>';IC.next='<path d="m9 6 6 6-6 6M19 6v12"/>';IC.play='<path d="m9 5 11 7-11 7Z"/>';IC.pause='<path d="M9 5v14M15 5v14"/>';
 const ico=(id,n)=>$(id).innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
@@ -325,7 +341,7 @@ document.querySelectorAll('[data-tip]').forEach(b=>{b.setAttribute('aria-label',
 ["prev","next","play"].forEach(id=>$(id).setAttribute('aria-label',$(id).title));
 ["bL","bX"].forEach(id=>{$(id).setAttribute('aria-controls','lp');$(id).setAttribute('aria-expanded','false')});
 $("panel-toggle").onclick=()=>{const min=$("panel").classList.toggle("min");$("panel-toggle").setAttribute("aria-expanded",!min);map.invalidateSize({pan:false});showFrame()};
-[["bC","globe"],["bL","layers"],["bX","dbl_l"],["bPr","print"],["bZi","plus"],["bZo","minus"],["bFs","expand"]].forEach(a=>ico(...a));
+[["bC","globe"],["bL","layers"],["bX","dbl_l"],["bPr","print"],["bSources","book"],["closeSources","close"],["bZi","plus"],["bZo","minus"],["bFs","expand"]].forEach(a=>ico(...a));
 function center(){const b=document.body.classList,fs=b.contains("fs");
  if(!outline)return;
  const mobile=window.innerWidth<=820;
@@ -385,7 +401,7 @@ async function generate(){
    x.fillStyle=p.danh_gia==="Chính xác"?"#1fa34a":"#e11d48";x.fill();x.strokeStyle="#fff";x.lineWidth=2*s;x.stroke()})}
   // Tiêu đề, chú giải, nguồn
   const FT=(sz,w)=>x.font=`${w||400} ${sz*k}px "Segoe UI",Arial,sans-serif`,box=(bx,by,bw,bh,a)=>{x.fillStyle=`rgba(255,255,255,${a})`;x.fillRect(bx,by,bw,bh);x.strokeStyle="#9bbbd6";x.lineWidth=k;x.strokeRect(bx,by,bw,bh)};
-  const ttl="BẢN ĐỒ HẠN HÁN XÃ DẦU GIÂY",sub=`${$("var").selectedOptions[0].text} · Tháng 3/${y}`;
+  const ttl="BẢN ĐỒ HẠN HÁN PHƯỜNG DẦU GIÂY",sub=`${$("var").selectedOptions[0].text} · Tháng 3/${y}`;
   FT(24,700);let tw=x.measureText(ttl).width;FT(15);tw=Math.max(tw,x.measureText(sub).width);
   box(20*k,20*k,tw+36*k,66*k,.92);x.textBaseline="alphabetic";FT(24,700);x.fillStyle="#1a4f8a";x.fillText(ttl,38*k,52*k);FT(15);x.fillStyle="#223";x.fillText(sub,38*k,74*k);
   const L_=LAY[v],rows=(L_.cls||v==="TVDI")?CLS.slice().reverse().map(c=>({col:c.col,t:`${c.n} (TVDI ${c.r})`})):null;
@@ -441,7 +457,7 @@ $("ticks").innerHTML=YEARS.map((y,i)=>`<button type="button" onclick="go(${i})" 
  center();
  drawF();fieldTab();show();
 })().catch(e=>{console.error(e);$("map-status").hidden=false;$("map-status").classList.add("error");$("map-status").textContent="Không tải được dữ liệu ban đầu. Vui lòng tải lại trang."});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.body.classList.contains("po"))togglePanel();$("pdlg").classList.remove("on");$("bPr").setAttribute("aria-expanded","false");showFrame()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sources").matches(":popover-open")){if(document.body.classList.contains("po"))togglePanel();$("pdlg").classList.remove("on");$("bPr").setAttribute("aria-expanded","false");showFrame()}});
 </script>
 </body>
 </html>
