@@ -1,8 +1,8 @@
-BẢN ĐỒ HẠN HÁN XÃ DẦU GIÂY – PHIÊN BẢN 2
+BẢN ĐỒ HẠN HÁN PHƯỜNG DẦU GIÂY – PHIÊN BẢN 2
 Chạy: bấm đúp "chay_web.bat"  (hoặc: python -m http.server 8000 rồi mở http://localhost:8000)
 Không mở trực tiếp index.html. Cần Internet (thư viện, nền bản đồ, ảnh/ghi âm Epicollect).
 
-Thanh công cụ bên phải: Về trung tâm | Các lớp bản đồ (mở/đóng bảng) | In bản đồ | Phóng to / Thu nhỏ | Toàn màn hình.
+Thanh công cụ bên phải: Về trung tâm | Các lớp bản đồ (mở/đóng bảng) | In bản đồ | Nguồn (hai tập lệnh Google Earth Engine) | Phóng to / Thu nhỏ | Toàn màn hình.
 In bản đồ: chọn khổ giấy, hướng, định dạng (PNG/JPEG/PDF), DPI -> "Tạo bản in". Vùng in là khung nét đứt trên bản đồ.
 Ảnh in lấy từ khung nhìn hiện tại: phóng to bản đồ trước khi in để ảnh nét hơn.
 

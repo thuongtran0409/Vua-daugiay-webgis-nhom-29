@@ -56,7 +56,7 @@ def convert_rows(headers, rows, standing=None):
                 lat = lon = None
                 ly_do = 'Không tiếp cận tâm mẫu, chưa có tọa độ vị trí đứng'
         elif not trong_ranh(lat, lon):
-            ly_do = 'Tọa độ GPS nằm ngoài ranh xã Dầu Giây (%.5f, %.5f)' % (lat, lon)
+            ly_do = 'Tọa độ GPS nằm ngoài ranh phường Dầu Giây (%.5f, %.5f)' % (lat, lon)
             lat = lon = None
         record = dict(id=i, uuid=g(0), thoi_tiet=g(4), ngay=g(5), gio=g(6), nguoi=g(7), tiep_can=g(8),
             lat=None if lat is None else round(lat, 6), lon=None if lon is None else round(lon, 6),
@@ -74,7 +74,7 @@ def convert_rows(headers, rows, standing=None):
             if old_lat is None or old_lon is None:
                 old_reason = 'Chưa có GPS tâm mẫu'
             elif not trong_ranh(old_lat, old_lon):
-                old_reason = 'GPS gốc nằm ngoài ranh xã Dầu Giây'
+                old_reason = 'GPS gốc nằm ngoài ranh phường Dầu Giây'
             record['toa_do_goc'] = {'lat': old_lat, 'lon': old_lon,
                 'sai_so': number(extra.get('gps_goc_sai_so')),
                 'nguon': 'gps' if old_lat is not None and old_lon is not None else None, 'ly_do': old_reason}
