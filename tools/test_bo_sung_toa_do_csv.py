@@ -43,6 +43,12 @@ class CsvCoordinatesTests(unittest.TestCase):
         second_headers, second_rows, second_report = self.fill(rows, headers)
         self.assertEqual((headers, rows, report), (second_headers, second_rows, second_report))
 
+    def test_rerun_preserves_export_fields_for_an_unchanged_estimate(self):
+        headers, rows, _ = self.fill([self.row()])
+        rows[0][9:15] = ['1', '2', '3', '1000', '2000', '48P']
+        _, second_rows, _ = self.fill(rows, headers)
+        self.assertEqual(second_rows, rows)
+
     def test_other_survey_content_is_not_changed(self):
         source = self.row(1, 20)
         headers, rows, report = self.fill([source])
@@ -62,9 +68,10 @@ class CsvCoordinatesTests(unittest.TestCase):
     def test_importer_preserves_estimated_provenance(self):
         headers, rows, report = self.fill([self.row()])
         # Use valid geographic display positions for the conversion boundary check.
-        rows[0][9], rows[0][10] = '10.9', '107.1'
+        rows[0][9:12] = '10.9', '107.1', '3'
         record = convert_rows(headers, rows)[0]
         self.assertEqual(record['nguon'], 'uoc_tinh_thiet_ke')
+        self.assertIsNone(record['sai_so'])
         self.assertIsNone(record['toa_do_goc']['lat'])
         self.assertIsNone(record['hieu_chinh_toa_do']['khoang_cach_dich_m'])
         self.assertTrue(record['hieu_chinh_toa_do']['can_xac_minh'])

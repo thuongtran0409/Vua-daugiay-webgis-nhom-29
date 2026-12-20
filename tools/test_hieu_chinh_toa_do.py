@@ -63,6 +63,15 @@ class CoordinateCorrectionTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(report, second_report)
 
+    def test_preserves_estimate_imported_from_csv(self):
+        record = self.record(1, 3)
+        record['nguon'] = 'uoc_tinh_thiet_ke'
+        record['toa_do_goc'] = {'lat': 1, 'lon': 2.1}
+        record['hieu_chinh_toa_do'] = {'stt_diem_thiet_ke': 3}
+        result, report = self.correct([record])
+        self.assertEqual(result, [record])
+        self.assertEqual(report, [])
+
     def test_reference_outside_mask_fails_before_mutation(self):
         self.designs[0]["lat"] = 99
         source = self.record(1, 2.1)
