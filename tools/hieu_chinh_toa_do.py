@@ -83,6 +83,8 @@ def correct_records(records, designs, masks, reference):
     result = copy.deepcopy(records)
     report = []
     for record in result:
+        if record.get("nguon") == "uoc_tinh_thiet_ke":
+            continue
         # Recompute from the saved survey position so reruns never accumulate shifts.
         original = record.get("toa_do_goc") or {
             "lat": record.get("lat"), "lon": record.get("lon"),

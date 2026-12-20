@@ -110,14 +110,22 @@ def fill_rows(headers, rows, designs, masks, people, reference):
             status['point'] = point
             used.add(point['stt'])
 
-    for i, (row, status) in enumerate(zip(out_rows, statuses), 1):
+    source_index = headers.index('toa_do_nguon') if 'toa_do_nguon' in headers else None
+    for i, (row, status, input_row) in enumerate(zip(out_rows, statuses, rows), 1):
         point = status['point']
         estimated = status['kind'] == 'uoc_tinh_thiet_ke'
         if estimated:
-            row[9], row[10] = f"{point['lat']:.6f}", f"{point['lon']:.6f}"
-            row[11] = ''  # Positional accuracy of an estimated point is unknown.
-            x, y = masks[status['group']].xy(point['lat'], point['lon'])
-            row[12], row[13], row[14] = f'{y:.3f}', f'{x:.3f}', '48P'
+            lat, lon = f"{point['lat']:.6f}", f"{point['lon']:.6f}"
+            # Keep the export's coordinate fields when its labeled estimate is unchanged.
+            if (source_index is not None and source_index < len(input_row)
+                    and input_row[source_index] == status['kind']
+                    and input_row[9] and input_row[10]
+                    and (float(input_row[9]), float(input_row[10])) == (float(lat), float(lon))):
+                row[9:15] = input_row[9:15]
+            else:
+                row[9:12] = lat, lon, ''
+                x, y = masks[status['group']].xy(point['lat'], point['lon'])
+                row[12:15] = f'{y:.3f}', f'{x:.3f}', '48P'
         fields = {
             'toa_do_nguon': status['kind'], 'toa_do_can_xac_minh': 'Có' if estimated else '',
             'toa_do_phuong_phap': status['method'], 'stt_mau_tham_chieu': str(point['stt']) if point else '',
