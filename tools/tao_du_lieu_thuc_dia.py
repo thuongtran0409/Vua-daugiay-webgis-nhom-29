@@ -60,7 +60,7 @@ def convert_rows(headers, rows, standing=None):
             lat = lon = None
         record = dict(id=i, uuid=g(0), thoi_tiet=g(4), ngay=g(5), gio=g(6), nguoi=g(7), tiep_can=g(8),
             lat=None if lat is None else round(lat, 6), lon=None if lon is None else round(lon, 6),
-            nguon=nguon if lat is not None else None, sai_so=number(g(11)), phuong_vi=az,
+            nguon=nguon if lat is not None else None, sai_so=None if estimated else number(g(11)), phuong_vi=az,
             khoang_cach=kc, kich_thuoc=number(g(17)), anh_mau=g(18), cap_han=int(float(g(19))) if g(19) else None,
             lop_phu=g(20), loai_cay=g(21), hien_trang=g(22), anh_duong=g(23), ghi_am=g(24),
             ghi_chu=g(25), danh_gia=g(26), ly_do=ly_do)
