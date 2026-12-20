@@ -1,3 +1,4 @@
+// Nguồn: https://code.earthengine.google.com/9bd896f5a894d4e337d3f5debb668b3e
 // =====================================================================
 // NDVI - LST - TVDI THÁNG 3 (2016-2025), XÃ DẦU GIÂY
 // BƯỚC 1 : đủ 10 năm, chỉ ảnh tháng 3, ảnh chính L8/L9, ảnh bổ sung + nội suy có đánh dấu (mục 1-9).
