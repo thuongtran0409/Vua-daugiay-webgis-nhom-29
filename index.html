@@ -23,7 +23,7 @@ table{width:calc(100% - 32px);margin:12px 16px;border-collapse:collapse;font-siz
 #lp #legend{position:static;width:auto;max-height:none;margin:12px;box-shadow:none;transform:none}
 #sources{position:fixed;inset:68px 68px auto auto;margin:0;width:min(400px,calc(100vw - 80px));max-height:calc(100% - 84px);overflow:auto;padding:16px;background:#fff;color:var(--ink);border:1px solid #cbd3cd;border-radius:var(--radius);box-shadow:var(--shadow);font-size:13px;line-height:1.5}
 #tools:has(#sources:popover-open) #bSources{background:var(--pale)}
-#sources header{display:flex;align-items:center;justify-content:space-between;gap:12px}#sources h2{margin:0;font-size:15px}#sources p{margin:4px 0 12px}#sources a{color:var(--blue);font-weight:600}#sources code{overflow-wrap:anywhere}#sources p:last-child{margin-bottom:0;color:var(--muted)}
+#sources header{display:flex;align-items:center;justify-content:space-between;gap:12px}#sources h2{margin:0;font-size:15px}#sources a{display:block;margin-top:10px;color:var(--blue);font-weight:600}
 @media(min-width:821px){body.po #sources{right:348px}}
 body.fs #sources{top:16px}
 
@@ -120,10 +120,7 @@ body {
   <section id="sources" popover aria-labelledby="sources-title">
     <header><h2 id="sources-title">Nguồn Google Earth Engine</h2><button class="tb" id="closeSources" aria-label="Đóng bảng nguồn" popovertarget="sources" popovertargetaction="hide"></button></header>
     <a href="https://code.earthengine.google.com/ee61c3a0e908d05aabce24dd3485f92e" target="_blank" rel="noopener noreferrer">Chọn tháng hạn nhất (phường Dầu Giây)</a>
-    <p>Xếp hạng 12 tháng theo 6 chỉ tiêu thiếu hụt nước trung bình 1981-2025 (mưa CHIRPS, mưa tích lũy 3 tháng, P-PET tháng và 3 tháng, thiếu hụt nước và độ ẩm đất TerraClimate); độ tin cậy bằng bootstrap theo năm; ràng buộc có đủ ảnh Landsat 8/9 sạch mây 2016-2025. Bản lưu: <code>tools/gee/thang_han_nhat.js</code>.</p>
     <a href="https://code.earthengine.google.com/9bd896f5a894d4e337d3f5debb668b3e" target="_blank" rel="noopener noreferrer">NDVI - LST - TVDI tháng 3, 2016-2025 (phường Dầu Giây)</a>
-    <p>Tính NDVI, nhiệt độ bề mặt (LST) và chỉ số hạn TVDI từ tam giác Ts-NDVI trên ảnh Landsat 8/9 (bổ sung Landsat 7, nội suy có đánh dấu nguồn); phân 5 cấp hạn; mặt nạ cây hàng năm/lâu năm bằng Dynamic World; kiểm chứng với SPI-3; chọn điểm mẫu thực địa vùng hạn nhất. Bản lưu: <code>tools/gee/tvdi_thang3.js</code>.</p>
-    <p>Để mở hai tập lệnh, bạn cần tài khoản Google có quyền truy cập Earth Engine.</p>
   </section>
   <div class="tg"><button class="tb" id="bZi" data-tip="Phóng to"></button><button class="tb" id="bZo" data-tip="Thu nhỏ"></button></div>
   <div class="tg"><button class="tb" id="bFs" data-tip="Toàn màn hình"></button></div>
