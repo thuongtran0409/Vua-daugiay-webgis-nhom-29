@@ -43,7 +43,7 @@ Tái tạo dữ liệu từ các tệp đã lưu trong repository:
   python -m unittest discover -s tools -p 'test_*.py'
 CSV khảo sát và Excel chia mẫu nằm trong data/. Git bỏ qua các bản sao và báo cáo do công cụ tạo.
 Bộ hiện tại có 80 phiếu, gồm 29 vị trí GPS gốc, 6 vị trí suy ra từ góc/khoảng cách và 45 vị trí ước tính có nhãn nguồn.
-20 phiếu dời về mẫu thiết kế gần nhất được đổi cột 6 từ "Có" sang "Không"; cột 8, 9 của chúng tính từ tọa độ, không phải số đo thực địa.
+20 phiếu có GPS lệch khỏi mặt nạ được gán về mẫu thiết kế gần nhất. Cột 6, 8 và 9 của các phiếu này được xác định khi xử lý dữ liệu theo khoảng cách từ GPS gốc đến tâm mẫu, không phải ghi tại thực địa.
 
 Lớp gộp cây hàng năm và lâu năm: sau khi thay raster nguồn, chạy python tools/gop_mat_na_cay.py để cập nhật data/CLASS_CROPS/ và nhóm CROPS trong data/thong_ke.json.
 
