@@ -37,7 +37,7 @@ def convert_rows(headers, rows, standing=None):
             return row[k].strip() if k < len(row) else ''
         extra = dict(zip(headers, row))
         source = extra.get('toa_do_nguon', '')
-        if source not in ('', 'gps_goc', 'uoc_tinh_thiet_ke'):
+        if source not in ('', 'gps_goc', 'uoc_tinh_thiet_ke', 'suy_ra'):
             raise ValueError(f'Dòng {i}: nguồn tọa độ không nhận diện: {source}')
         estimated = source == 'uoc_tinh_thiet_ke'
         lat, lon = number(g(9)), number(g(10))
@@ -47,6 +47,10 @@ def convert_rows(headers, rows, standing=None):
             if lat is None or lon is None or not trong_ranh(lat, lon):
                 raise ValueError(f'Dòng {i}: thiếu vị trí ước tính hợp lệ')
             nguon = 'uoc_tinh_thiet_ke'
+        elif source == 'suy_ra':
+            if lat is None or lon is None or not trong_ranh(lat, lon):
+                raise ValueError(f'Dòng {i}: thiếu vị trí suy ra hợp lệ')
+            nguon = 'suy_ra'
         elif lat is None or lon is None:
             position = standing.get(g(0)) or standing.get(str(i))
             if position and az is not None and kc is not None:

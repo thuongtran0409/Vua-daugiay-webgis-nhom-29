@@ -1558,9 +1558,9 @@
     "gio": "15:11",
     "nguoi": "Thiên",
     "tiep_can": "Không",
-    "lat": 10.93215,
-    "lon": 107.151698,
-    "nguon": "uoc_tinh_thiet_ke",
+    "lat": 10.869387,
+    "lon": 107.111238,
+    "nguon": "suy_ra",
     "sai_so": null,
     "phuong_vi": 261.0,
     "khoang_cach": 20.0,
@@ -1574,26 +1574,7 @@
     "ghi_am": "https://five.epicollect.net/api/media/do-an-gis-nhom-29?type=audio&format=audio&name=7b87ddc3-d9b5-4596-8917-a339ce82e26f_1795767442.mp4&v=1795773513",
     "ghi_chu": "",
     "danh_gia": "Chính xác",
-    "ly_do": null,
-    "toa_do_goc": {
-      "lat": null,
-      "lon": null,
-      "sai_so": null,
-      "nguon": null,
-      "ly_do": "Chưa có GPS tâm mẫu"
-    },
-    "hieu_chinh_toa_do": {
-      "phuong_phap": "phan_bo_uoc_tinh_thieu_gps",
-      "tep_tham_chieu": "chia_mau_DAGIS.xlsx",
-      "sha256_tham_chieu": "4528697c231be083a71c6095537c40cf1b042b4236df8e61c4ad99f8760c5e2a",
-      "stt_diem_thiet_ke": 47,
-      "nhom": "CLN",
-      "nam_mat_na": 2025,
-      "khoang_cach_dich_m": null,
-      "can_xac_minh": true,
-      "lech_xa": false,
-      "ghi_chu": "Tọa độ ước tính để hiển thị; không phải GPS khảo sát đã xác minh."
-    }
+    "ly_do": null
   },
   {
     "id": 39,
@@ -1764,9 +1745,9 @@
     "gio": "10:05",
     "nguoi": "Thư",
     "tiep_can": "Không",
-    "lat": 10.930497,
-    "lon": 107.155527,
-    "nguon": "uoc_tinh_thiet_ke",
+    "lat": 10.933216,
+    "lon": 107.153816,
+    "nguon": "suy_ra",
     "sai_so": null,
     "phuong_vi": 189.0,
     "khoang_cach": 400.0,
@@ -1780,26 +1761,7 @@
     "ghi_am": "",
     "ghi_chu": "",
     "danh_gia": "Chính xác",
-    "ly_do": null,
-    "toa_do_goc": {
-      "lat": null,
-      "lon": null,
-      "sai_so": null,
-      "nguon": null,
-      "ly_do": "Chưa có GPS tâm mẫu"
-    },
-    "hieu_chinh_toa_do": {
-      "phuong_phap": "phan_bo_uoc_tinh_thieu_gps",
-      "tep_tham_chieu": "chia_mau_DAGIS.xlsx",
-      "sha256_tham_chieu": "4528697c231be083a71c6095537c40cf1b042b4236df8e61c4ad99f8760c5e2a",
-      "stt_diem_thiet_ke": 51,
-      "nhom": "CLN",
-      "nam_mat_na": 2025,
-      "khoang_cach_dich_m": null,
-      "can_xac_minh": true,
-      "lech_xa": false,
-      "ghi_chu": "Tọa độ ước tính để hiển thị; không phải GPS khảo sát đã xác minh."
-    }
+    "ly_do": null
   },
   {
     "id": 44,
@@ -1854,9 +1816,9 @@
     "gio": "11:14",
     "nguoi": "Thư",
     "tiep_can": "Không",
-    "lat": 10.929429,
-    "lon": 107.15305,
-    "nguon": "uoc_tinh_thiet_ke",
+    "lat": 10.919482,
+    "lon": 107.156464,
+    "nguon": "suy_ra",
     "sai_so": null,
     "phuong_vi": 0.0,
     "khoang_cach": 230.0,
@@ -1870,26 +1832,7 @@
     "ghi_am": "https://five.epicollect.net/api/media/do-an-gis-nhom-29?type=audio&format=audio&name=470b1e97-263e-49ea-bd12-c88d6b8b1f00_1795753144.mp4&v=1795766173",
     "ghi_chu": "",
     "danh_gia": "Chính xác",
-    "ly_do": null,
-    "toa_do_goc": {
-      "lat": null,
-      "lon": null,
-      "sai_so": null,
-      "nguon": null,
-      "ly_do": "Chưa có GPS tâm mẫu"
-    },
-    "hieu_chinh_toa_do": {
-      "phuong_phap": "phan_bo_uoc_tinh_thieu_gps",
-      "tep_tham_chieu": "chia_mau_DAGIS.xlsx",
-      "sha256_tham_chieu": "4528697c231be083a71c6095537c40cf1b042b4236df8e61c4ad99f8760c5e2a",
-      "stt_diem_thiet_ke": 53,
-      "nhom": "CLN",
-      "nam_mat_na": 2025,
-      "khoang_cach_dich_m": null,
-      "can_xac_minh": true,
-      "lech_xa": false,
-      "ghi_chu": "Tọa độ ước tính để hiển thị; không phải GPS khảo sát đã xác minh."
-    }
+    "ly_do": null
   },
   {
     "id": 46,
@@ -2294,9 +2237,9 @@
     "gio": "12:48",
     "nguoi": "Thưởng",
     "tiep_can": "Không",
-    "lat": 10.87618,
-    "lon": 107.089847,
-    "nguon": "uoc_tinh_thiet_ke",
+    "lat": 10.875988,
+    "lon": 107.08943,
+    "nguon": "suy_ra",
     "sai_so": null,
     "phuong_vi": 99.0,
     "khoang_cach": 60.0,
@@ -2310,26 +2253,7 @@
     "ghi_am": "",
     "ghi_chu": "",
     "danh_gia": "Chính xác",
-    "ly_do": null,
-    "toa_do_goc": {
-      "lat": null,
-      "lon": null,
-      "sai_so": null,
-      "nguon": null,
-      "ly_do": "Chưa có GPS tâm mẫu"
-    },
-    "hieu_chinh_toa_do": {
-      "phuong_phap": "phan_bo_uoc_tinh_thieu_gps",
-      "tep_tham_chieu": "chia_mau_DAGIS.xlsx",
-      "sha256_tham_chieu": "4528697c231be083a71c6095537c40cf1b042b4236df8e61c4ad99f8760c5e2a",
-      "stt_diem_thiet_ke": 19,
-      "nhom": "CHN",
-      "nam_mat_na": 2025,
-      "khoang_cach_dich_m": null,
-      "can_xac_minh": true,
-      "lech_xa": false,
-      "ghi_chu": "Tọa độ ước tính để hiển thị; không phải GPS khảo sát đã xác minh."
-    }
+    "ly_do": null
   },
   {
     "id": 60,
@@ -2585,9 +2509,9 @@
     "gio": "11:00",
     "nguoi": "Thiên",
     "tiep_can": "Không",
-    "lat": 10.867091,
-    "lon": 107.070581,
-    "nguon": "uoc_tinh_thiet_ke",
+    "lat": 10.875141,
+    "lon": 107.086501,
+    "nguon": "suy_ra",
     "sai_so": null,
     "phuong_vi": 343.0,
     "khoang_cach": 19.0,
@@ -2601,26 +2525,7 @@
     "ghi_am": "",
     "ghi_chu": "",
     "danh_gia": "Chính xác",
-    "ly_do": null,
-    "toa_do_goc": {
-      "lat": null,
-      "lon": null,
-      "sai_so": null,
-      "nguon": null,
-      "ly_do": "Chưa có GPS tâm mẫu"
-    },
-    "hieu_chinh_toa_do": {
-      "phuong_phap": "phan_bo_uoc_tinh_thieu_gps",
-      "tep_tham_chieu": "chia_mau_DAGIS.xlsx",
-      "sha256_tham_chieu": "4528697c231be083a71c6095537c40cf1b042b4236df8e61c4ad99f8760c5e2a",
-      "stt_diem_thiet_ke": 3,
-      "nhom": "CHN",
-      "nam_mat_na": 2025,
-      "khoang_cach_dich_m": null,
-      "can_xac_minh": true,
-      "lech_xa": false,
-      "ghi_chu": "Tọa độ ước tính để hiển thị; không phải GPS khảo sát đã xác minh."
-    }
+    "ly_do": null
   },
   {
     "id": 69,
@@ -2708,9 +2613,9 @@
     "gio": "10:32",
     "nguoi": "Thiên",
     "tiep_can": "Không",
-    "lat": 10.869751,
-    "lon": 107.07828,
-    "nguon": "uoc_tinh_thiet_ke",
+    "lat": 10.871512,
+    "lon": 107.080257,
+    "nguon": "suy_ra",
     "sai_so": null,
     "phuong_vi": 28.0,
     "khoang_cach": 15.0,
@@ -2724,26 +2629,7 @@
     "ghi_am": "",
     "ghi_chu": "",
     "danh_gia": "Chính xác",
-    "ly_do": null,
-    "toa_do_goc": {
-      "lat": null,
-      "lon": null,
-      "sai_so": null,
-      "nguon": null,
-      "ly_do": "Chưa có GPS tâm mẫu"
-    },
-    "hieu_chinh_toa_do": {
-      "phuong_phap": "phan_bo_uoc_tinh_thieu_gps",
-      "tep_tham_chieu": "chia_mau_DAGIS.xlsx",
-      "sha256_tham_chieu": "4528697c231be083a71c6095537c40cf1b042b4236df8e61c4ad99f8760c5e2a",
-      "stt_diem_thiet_ke": 7,
-      "nhom": "CHN",
-      "nam_mat_na": 2025,
-      "khoang_cach_dich_m": null,
-      "can_xac_minh": true,
-      "lech_xa": false,
-      "ghi_chu": "Tọa độ ước tính để hiển thị; không phải GPS khảo sát đã xác minh."
-    }
+    "ly_do": null
   },
   {
     "id": 73,

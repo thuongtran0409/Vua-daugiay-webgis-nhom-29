@@ -57,6 +57,21 @@ class CsvCoordinatesTests(unittest.TestCase):
                 self.assertEqual(source[i], rows[0][i])
         self.assertEqual(rows[0][headers.index('gps_goc_lon')], '20')
 
+    def test_standing_position_projects_by_bearing_and_distance(self):
+        rows_in = [self.row(uuid='a'), self.row(uuid='b')]
+        rows_in[0][15], rows_in[0][16] = '90', '100'
+        standing = {'a': (10.9, 107.1)}
+        run = lambda h, r: fill_rows(h, r, self.designs, self.masks, {'thien': {2}}, self.reference, standing)
+        headers, rows, report = run(self.headers, rows_in)
+        self.assertAlmostEqual(float(rows[0][9]), 10.9, places=5)
+        self.assertAlmostEqual(float(rows[0][10]), 107.100916, places=5)
+        self.assertEqual(report[0]['nguon_toa_do'], 'suy_ra')
+        self.assertEqual(rows[1], self.fill(rows_in)[1][1])
+        self.assertEqual(run(headers, rows), (headers, rows, report))
+        record = convert_rows(headers, rows[:1])[0]
+        self.assertEqual((record['nguon'], record['phuong_vi']), ('suy_ra', 90))
+        self.assertNotIn('hieu_chinh_toa_do', record)
+
     def test_insufficient_unused_designs_fails(self):
         with self.assertRaises(ValueError):
             self.fill([self.row(uuid='a'), self.row(uuid='b'), self.row(uuid='c')])

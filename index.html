@@ -312,7 +312,7 @@ function fieldTab(){
  const un=FD.filter(p=>p.lat==null);
  $("t2").innerHTML=`<div class="kpi"><div><b>${tot}</b><small>Mẫu điều tra</small></div><div><b>${f(ok/tot*100)}%</b><small>Phân loại chính xác</small></div><div><b>${tot-un.length}</b><small>Vị trí hiển thị</small></div></div>
  <table><thead><tr><th>Lớp phủ</th><th>Chính xác</th><th>Tổng</th><th>%</th></tr></thead><tbody>${[by("Cây hàng năm"),by("Cây lâu năm")].map(([t,k,n])=>`<tr><td>${t}</td><td class="n">${k}</td><td class="n">${n}</td><td class="n">${f(k/n*100)}</td></tr>`).join("")}</tbody></table>
- <div class="p">${FD.filter(p=>p.nguon==="gps").length} mẫu giữ GPS gốc; ${FD.filter(p=>p.hieu_chinh_toa_do).length} mẫu dùng tọa độ ước tính, cần xác minh.</div>
+ <div class="p">${FD.filter(p=>p.nguon==="gps").length} mẫu giữ GPS gốc; ${FD.filter(p=>p.hieu_chinh_toa_do).length} mẫu dùng tọa độ ước tính, cần xác minh; ${FD.filter(p=>p.nguon==="suy_ra").length} mẫu suy ra từ phương vị/khoảng cách.</div>
  <div${un.length?"":" hidden"}><h4>Chưa hiển thị trên bản đồ (${un.length} mẫu)</h4><div class="p" style="color:#678">Chưa có tọa độ vị trí đứng nên chưa suy ra được tâm mẫu từ phương vị và khoảng cách.</div>
  <table><thead><tr><th>#</th><th>Lớp phủ</th><th>Cấp</th><th>Phương vị / K.cách</th><th>Kết quả</th></tr></thead><tbody>${un.map(p=>`<tr><td>${p.id}</td><td>${p.lop_phu.replace("Cây ","")}</td><td class="n">${p.cap_han}</td><td class="n">${p.phuong_vi!=null?p.phuong_vi+"° / "+p.khoang_cach+" m":"GPS ngoài ranh"}</td><td>${p.danh_gia==="Chính xác"?"✓":"✗"}</td></tr>`).join("")}</tbody></table></div>`}
 
@@ -402,7 +402,7 @@ async function generate(){
   FT(24,700);let tw=x.measureText(ttl).width;FT(15);tw=Math.max(tw,x.measureText(sub).width);
   box(20*k,20*k,tw+36*k,66*k,.92);x.textBaseline="alphabetic";FT(24,700);x.fillStyle="#1a4f8a";x.fillText(ttl,38*k,52*k);FT(15);x.fillStyle="#223";x.fillText(sub,38*k,74*k);
   const L_=LAY[v],rows=(L_.cls||v==="TVDI")?CLS.slice().reverse().map(c=>({col:c.col,t:`${c.n} (TVDI ${c.r})`})):null;
-  const nRef=fieldPoints().filter(p=>p.hieu_chinh_toa_do).length, fld=$("ckF").checked?[{shape:"c",col:"#1fa34a",t:"Cây hàng năm – chính xác"},{shape:"s",col:"#e11d48",t:"Cây lâu năm – chưa chính xác"},...(nRef?[{shape:null,col:"#fff",t:nRef+" điểm dùng tọa độ ước tính"}]:[])]:[];
+  const nRef=fieldPoints().filter(p=>p.nguon!=="gps").length, fld=$("ckF").checked?[{shape:"c",col:"#1fa34a",t:"Cây hàng năm – chính xác"},{shape:"s",col:"#e11d48",t:"Cây lâu năm – chưa chính xác"},...(nRef?[{shape:null,col:"#fff",t:nRef+" điểm dùng tọa độ ước tính"}]:[])]:[];
   FT(14);const lw=Math.max(...(rows||[{t:"0000000000000"}]).concat(fld).map(r=>x.measureText(r.t).width),x.measureText("CHÚ GIẢI").width)+84*k,rh=24*k,
    lh=34*k+(rows?rows.length*rh:44*k)+(fld.length?fld.length*rh+8*k:0),lx=W-lw-20*k,ly=H-lh-52*k;
   box(lx,ly,lw,lh,.94);x.fillStyle="#4f82b4";x.fillRect(lx,ly,lw,28*k);FT(15,700);x.fillStyle="#fff";x.fillText("CHÚ GIẢI",lx+12*k,ly+20*k);
