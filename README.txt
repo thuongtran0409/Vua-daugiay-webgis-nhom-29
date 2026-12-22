@@ -26,6 +26,9 @@ Bổ sung tọa độ ước tính vào CSV (gồm cả mẫu thiếu GPS):
   Sau đó tạo dữ liệu web: python tools/tao_du_lieu_thuc_dia.py data/form-1__nhom-29.csv
 File CSV được thêm các cột toa_do_nguon, toa_do_phuong_phap, gps_goc_* và mẫu tham chiếu.
 Bản sao CSV và báo cáo tạo tại máy chạy: data/form-1__nhom-29_gps_goc.csv và data/bao_cao_toa_do_csv.csv.
+Phiếu không tiếp cận tâm mẫu mà biết chỗ đứng: thêm ec5_uuid,lat,lon,nguon vào data/vi_tri_dung.csv.
+Công cụ suy ra tâm mẫu từ chỗ đứng + góc phương vị (cột 8) + khoảng cách (cột 9), ghi nhãn suy_ra.
+Chỗ đứng hiện có lấy từ GPS trong EXIF ảnh Epicollect, coi nơi chụp là nơi đứng.
 Không coi tọa độ ước tính là GPS thực đo. Mẫu thiếu GPS được phân bổ ở vị trí thiết kế
 chưa dùng cùng nhóm, ưu tiên phân công khi có; đây không xác nhận vị trí đã khảo sát.
 Khi bản xuất mới lặp lại tọa độ ước tính, giữ các cột nguồn của phiếu có cùng UUID và tọa độ.
@@ -39,7 +42,8 @@ Tái tạo dữ liệu từ các tệp đã lưu trong repository:
   python tools/hieu_chinh_toa_do.py data/chia_mau_DAGIS.xlsx --apply
   python -m unittest discover -s tools -p 'test_*.py'
 CSV khảo sát và Excel chia mẫu nằm trong data/. Git bỏ qua các bản sao và báo cáo do công cụ tạo.
-Bộ hiện tại có 80 phiếu, gồm 29 vị trí GPS gốc và 51 vị trí ước tính có nhãn nguồn.
+Bộ hiện tại có 80 phiếu, gồm 29 vị trí GPS gốc, 6 vị trí suy ra từ góc/khoảng cách và 45 vị trí ước tính có nhãn nguồn.
+20 phiếu dời về mẫu thiết kế gần nhất được đổi cột 6 từ "Có" sang "Không"; cột 8, 9 của chúng tính từ tọa độ, không phải số đo thực địa.
 
 Lớp gộp cây hàng năm và lâu năm: sau khi thay raster nguồn, chạy python tools/gop_mat_na_cay.py để cập nhật data/CLASS_CROPS/ và nhóm CROPS trong data/thong_ke.json.
 

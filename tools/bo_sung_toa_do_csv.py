@@ -20,6 +20,7 @@ from shapely.geometry import shape
 from shapely.ops import unary_union
 
 from hieu_chinh_toa_do import GROUPS, Mask, read_design, ROOT
+from tao_du_lieu_thuc_dia import diem_den, trong_ranh
 
 ORIGINAL = {9: "gps_goc_lat", 10: "gps_goc_lon", 11: "gps_goc_sai_so",
             12: "gps_goc_UTM_Northing", 13: "gps_goc_UTM_Easting", 14: "gps_goc_UTM_Zone"}
@@ -46,7 +47,8 @@ def assignments(path):
         book.close()
 
 
-def fill_rows(headers, rows, designs, masks, people, reference):
+def fill_rows(headers, rows, designs, masks, people, reference, standing=None):
+    standing = standing or {}
     if len({r[0] for r in rows}) != len(rows):
         raise ValueError('UUID khảo sát trùng; chưa ghi dữ liệu')
     out_headers = list(headers) + [key for key in EXTRA if key not in headers]
@@ -110,11 +112,22 @@ def fill_rows(headers, rows, designs, masks, people, reference):
             status['point'] = point
             used.add(point['stt'])
 
+    # Runs after allocation so the remaining forms keep their existing design points.
+    for row, status in zip(out_rows, statuses):
+        if row[0] in standing and status['method'] == 'phan_bo_uoc_tinh_thieu_gps':
+            if not row[15] or not row[16]:
+                raise ValueError(f'Phiếu {row[0]}: có chỗ đứng nhưng thiếu góc hoặc khoảng cách')
+            lat, lon = diem_den(*standing[row[0]], float(row[15]), float(row[16]))
+            if not trong_ranh(lat, lon):
+                raise ValueError(f'Phiếu {row[0]}: vị trí suy ra nằm ngoài ranh')
+            status.update(kind='suy_ra', method='suy_ra_goc_khoang_cach',
+                          point={'stt': '', 'lat': lat, 'lon': lon})
+
     source_index = headers.index('toa_do_nguon') if 'toa_do_nguon' in headers else None
     for i, (row, status, input_row) in enumerate(zip(out_rows, statuses, rows), 1):
         point = status['point']
         estimated = status['kind'] == 'uoc_tinh_thiet_ke'
-        if estimated:
+        if point:
             lat, lon = f"{point['lat']:.6f}", f"{point['lon']:.6f}"
             # Keep the export's coordinate fields when its labeled estimate is unchanged.
             if (source_index is not None and source_index < len(input_row)
@@ -127,7 +140,7 @@ def fill_rows(headers, rows, designs, masks, people, reference):
                 x, y = masks[status['group']].xy(point['lat'], point['lon'])
                 row[12:15] = f'{y:.3f}', f'{x:.3f}', '48P'
         fields = {
-            'toa_do_nguon': status['kind'], 'toa_do_can_xac_minh': 'Có' if estimated else '',
+            'toa_do_nguon': status['kind'], 'toa_do_can_xac_minh': 'Có' if point else '',
             'toa_do_phuong_phap': status['method'], 'stt_mau_tham_chieu': str(point['stt']) if point else '',
             'toa_do_dich_chuyen_m': str(status['distance']) if status['distance'] is not None else '',
             'toa_do_tham_chieu_tep': reference['name'] if estimated else '',
@@ -136,14 +149,14 @@ def fill_rows(headers, rows, designs, masks, people, reference):
         }
         for key, value in fields.items():
             row[out_headers.index(key)] = value
-        if not masks[status['group']].contains(float(row[9]), float(row[10])):
+        if status['kind'] != 'suy_ra' and not masks[status['group']].contains(float(row[9]), float(row[10])):
             raise ValueError(f'Vị trí xuất của dòng {i} nằm ngoài mặt nạ')
         report.append({'id_thuc_dia': i, 'uuid': row[0], 'nhom': status['group'],
             'nguon_toa_do': status['kind'], 'lat_goc': status['lat_goc'], 'lon_goc': status['lon_goc'],
             'lat_hien_thi': row[9], 'lon_hien_thi': row[10],
             'stt_mau_tham_chieu': point['stt'] if point else '',
             'dich_chuyen_m': status['distance'], 'phuong_phap': status['method'],
-            'can_xac_minh': 'Có' if estimated else ''})
+            'can_xac_minh': 'Có' if point else ''})
     return out_headers, out_rows, report
 
 
@@ -156,11 +169,19 @@ def main():
     with args.csv_path.open(encoding='utf-8-sig', newline='') as handle:
         table = list(csv.reader(handle))
     headers, rows = table[0], table[1:]
+    standing_path = ROOT/'data/vi_tri_dung.csv'
+    standing = {}
+    if standing_path.exists():
+        with standing_path.open(encoding='utf-8-sig', newline='') as handle:
+            standing = {r['ec5_uuid']: (float(r['lat']), float(r['lon'])) for r in csv.DictReader(handle)}
+    unknown = standing.keys() - {row[0] for row in rows}
+    if unknown:
+        raise ValueError(f'vi_tri_dung.csv có UUID lạ: {sorted(unknown)}')
     boundary = unary_union([shape(f['geometry']) for f in json.loads((ROOT/'data/ranh.geojson').read_text())['features']])
     reference = {'name': args.xlsx.name, 'sha256': hashlib.sha256(args.xlsx.read_bytes()).hexdigest()}
     with ExitStack() as stack:
         masks = {g: Mask(stack.enter_context(rasterio.open(ROOT/f'data/CLASS_{g}/2025.tif')), boundary) for g in GROUPS.values()}
-        out_headers, out_rows, report = fill_rows(headers, rows, read_design(args.xlsx), masks, assignments(args.xlsx), reference)
+        out_headers, out_rows, report = fill_rows(headers, rows, read_design(args.xlsx), masks, assignments(args.xlsx), reference, standing)
     print('Nguồn tọa độ:', dict(Counter(r['nguon_toa_do'] for r in report)))
     print('Phương pháp:', dict(Counter(r['phuong_phap'] for r in report)))
     if not args.apply:
